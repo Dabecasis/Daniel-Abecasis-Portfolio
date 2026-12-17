@@ -1,81 +1,351 @@
 <!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#eeeae3">
-  <title>Daniel Abecasis Archviz · Visualización arquitectónica</title>
-  <meta name="description" content="Portafolio de Daniel Abecasis. Visualización arquitectónica, interiores y espacios comerciales. Una mirada a la arquitectura antes de existir.">
-  <meta property="og:title" content="Daniel Abecasis Archviz · Visualización arquitectónica">
-  <meta property="og:description" content="Luz, materia y atmósfera. Explora una selección de visualizaciones arquitectónicas de Daniel Abecasis.">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://daniel-abecasis-archviz.vercel.app/assets/6333aff8465f267c.jpg">
-  <link rel="canonical" href="https://daniel-abecasis-archviz.vercel.app/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <script src="projects.js?v=b746ac0" defer></script>
-  <script src="app.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#proyectos">Saltar a los proyectos</a>
-<header class="header">
-  <a class="brand" href="#inicio" aria-label="Daniel Abecasis Archviz, inicio"><span class="monogram" aria-hidden="true">DA</span><span class="brand-name">DANIEL ABECASIS<span>ARCHVIZ</span></span></a>
-  <nav aria-label="Navegación principal"><a href="#proyectos">Proyectos</a><a href="#mirada">Mi mirada</a><a href="#contacto" class="contact-link">Conversemos <span class="line-arrow" aria-hidden="true"></span></a></nav>
-</header>
-<main>
-  <section class="hero" id="inicio" aria-labelledby="hero-title">
-    <img class="hero-image" src="assets/6333aff8465f267c.jpg" alt="Visualización de Paseo San Damián: plaza interior con vegetación, comercios y edificios residenciales" fetchpriority="high" width="1920" height="1080">
-    <div class="hero-shade"></div>
-    <div class="hero-top"><span>ESPACIOS QUE SE IMAGINAN. IMÁGENES QUE SE SIENTEN.</span><span>PORTAFOLIO / 2022 — 2026</span></div>
-    <div class="hero-copy"><p class="eyebrow">DANIEL ABECASIS · ARCHVIZ</p><h1 id="hero-title">Arquitectura,<br><em>antes de existir.</em></h1><div class="hero-bottom"><p>La luz, la materia y la atmósfera.<br>Una forma de mirar lo que está por venir.</p><a class="round-link" href="#proyectos" aria-label="Explorar proyectos"><span>Explorar proyectos</span><b class="circle-arrow" aria-hidden="true"></b></a></div></div>
-    <button class="hero-caption" data-project="paseo-san-damian"><span>01 / PASEO SAN DAMIÁN</span><span>VER PROYECTO <i class="line-arrow" aria-hidden="true"></i></span></button>
-  </section>
-  <section class="work section-space" id="proyectos" aria-labelledby="work-title">
-    <div class="section-heading"><div><p class="eyebrow">01 / PORTAFOLIO</p><h2 id="work-title">Espacios en <em>perspectiva.</em></h2></div><p class="section-intro">Una selección de arquitectura, interiores<br>y espacios comerciales a través de la imagen.</p></div>
-    <div class="collection-bar"><div class="filters" role="group" aria-label="Filtrar proyectos"><button aria-pressed="true" data-filter="Todos">Todos</button><button aria-pressed="false" data-filter="Arquitectura">Arquitectura</button><button aria-pressed="false" data-filter="Interiores">Interiores</button><button aria-pressed="false" data-filter="Comercial">Comercial</button></div><span class="result-count" role="status" aria-live="polite">16 proyectos</span></div>
-    <div class="project-grid" id="project-grid"></div>
-    <div class="archive-toggle-wrap"><button class="archive-toggle" aria-expanded="false" aria-controls="archive">Explorar el archivo completo <span aria-hidden="true">+</span></button><p>Más proyectos · 2022 — 2025</p></div>
-    <div class="archive" id="archive" hidden><p class="eyebrow">ARCHIVO / GALERÍAS COMPLETAS</p><div class="archive-list" id="archive-list"></div></div>
-  </section>
+<html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daniel Abecasis Archviz · Recorrido</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f3ec;color:#242d24;font:16px Arial,sans-serif}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #b9cb98;outline-offset:5px}img{display:block;width:100%}
+header{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:4.8vh 7%;color:white;z-index:3}
+.logo{display:flex;align-items:center;gap:15px}.mark{font:bold 52px/.9 Arial;letter-spacing:-5px;padding-right:5px}.name{font-size:13px;font-weight:600;line-height:1.35;letter-spacing:.02em}.name small{font-size:10px;display:block;text-transform:uppercase;letter-spacing:.27em;font-weight:400}
+#menu{background:#f5f3ec;width:50px;height:50px;border-radius:50%;display:grid;place-content:center;gap:5px}#menu i{width:22px;height:2px;background:#606848}nav{position:absolute;right:7%;top:calc(4.8vh + 62px);padding:24px 32px;background:#263427;border-radius:18px;width:245px}nav a{display:block;padding:12px 0;font-size:22px;letter-spacing:-.04em}
+.hero{height:100svh;min-height:520px;color:white;display:grid;place-items:center;position:relative;overflow:hidden;background:#363830}
+#scene,.hero:after{position:absolute;inset:0;height:100%;object-fit:cover}.hero:after{content:'';background:linear-gradient(#10140870,#191b1540 33%,#19191052 55%,#161b135e 80%,#1518109c)}
+.copy{position:relative;z-index:1;text-align:center;padding:0 12px}h1,h2,p{margin:0;font-weight:400}h1{font-size:clamp(48px,8.6vw,160px);letter-spacing:-.068em;line-height:1.04}.copy p{font-size:clamp(27px,3.6vw,80px);letter-spacing:-.045em;line-height:1.15;margin-top:5px}
+.bottom{position:absolute;bottom:5.5vh;left:7%;right:7%;z-index:1;display:flex;justify-content:space-between;align-items:center}.bottom button{font-size:15px}.arrows{display:flex;gap:10px}.arrows button,.close{border:1px solid #fff9;border-radius:50%;width:46px;height:46px;font-size:23px;display:grid;place-items:center}.arrows button:hover,.close:hover{background:#fff;color:#374332}
+.down{position:absolute;left:50%;transform:translateX(-50%);font-size:26px}.tiny{font-size:11px;text-transform:uppercase;letter-spacing:.16em}
+#proyectos{padding:8vw 7%}.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:4vw}h2{font-size:clamp(40px,5.6vw,110px);line-height:1;letter-spacing:-.064em}em{font-style:normal;color:#68734f}.intro p{max-width:360px;line-height:1.45;font-size:18px}
+#grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw 2vw}.card{text-align:left}.card div{overflow:hidden}.card img{aspect-ratio:1.55;object-fit:cover;transition:transform .7s}.card:hover img{transform:scale(1.04)}.card span{display:flex;justify-content:space-between;font-size:clamp(20px,2vw,38px);letter-spacing:-.04em;margin:16px 0 7px}.card small{color:#606848}
+#servicios{background:#273426;color:#f5f3ec;padding:8vw 7%;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}#servicios img{height:100%;object-fit:cover}#servicios p{font-size:clamp(20px,2vw,38px);padding:22px 0;border-bottom:1px solid #ffffff42;letter-spacing:-.035em}#servicios h2{margin-bottom:38px}
+footer{padding:9vw 7%}footer a{display:inline-block;margin-top:36px;margin-right:28px;border-bottom:1px solid;padding-bottom:8px}
+dialog{background:#171c16;color:white;border:0;padding:0;width:100%;max-width:none;height:100%;max-height:none}dialog[open]{display:flex;flex-direction:column;justify-content:center;align-items:center}dialog img{height:78svh;object-fit:contain}dialog .bottom{position:static;width:90%;margin-top:15px}.close{position:absolute;right:3%;top:2%;background:#273426}
+@media(max-width:720px){.name{font-size:11px}.mark{font-size:42px}#menu{width:44px;height:44px}.down{display:none}.bottom button{font-size:13px}.arrows button{width:38px;height:38px;font-size:20px}.intro{display:block;margin-bottom:30px}.intro p{margin-top:20px;font-size:16px}#grid,#servicios{grid-template-columns:1fr;gap:34px}#proyectos,#servicios,footer{padding:64px 6%}#servicios img{height:260px}dialog img{height:65svh}#label{max-width:55%}h1{font-size:13.5vw}.copy p{font-size:7vw}.bottom{left:5%;right:5%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
 
-  <section class="perspective" id="mirada" aria-labelledby="perspective-title">
-    <div class="perspective-image"><img src="assets/departamento-maitencillo-01.jpg" alt="Interior de Departamento Maitencillo, visualización de Daniel Abecasis" loading="lazy" width="640" height="360"><span>DEPARTAMENTO MAITENCILLO / 2025</span></div>
-    <div class="perspective-copy"><p class="eyebrow">02 / MI MIRADA</p><h2 id="perspective-title">Más que un espacio.<br><em>Una atmósfera.</em></h2><p>La arquitectura también se cuenta con imágenes. Una luz que entra, la textura de un material, la relación entre el interior y su entorno.</p><p>Mi trabajo en visualización arquitectónica busca dar forma a esa experiencia: acercar un proyecto a la manera en que podría sentirse habitarlo.</p><div class="disciplines"><span>EXTERIORES</span><span>INTERIORES</span><span>ESPACIOS COMERCIALES</span></div></div>
-  </section>
-  <section class="profile section-space" id="trayectoria" aria-labelledby="profile-title">
-    <div class="profile-photo-wrap">
-      <div class="profile-photo" role="img" aria-label="Retrato de Daniel Abecasis Fritis"></div>
-      <span>DANIEL ABECASIS / SANTIAGO, CHILE</span>
-    </div>
-    <div class="profile-copy">
-      <p class="eyebrow">03 / SOBRE MÍ</p>
-      <h2 id="profile-title">Daniel Abecasis<br><em>Fritis.</em></h2>
-      <p class="profile-lead">Renderista 3D especializado en visualización arquitectónica, con más de ocho años de experiencia creando imágenes para proyectos de arquitectura, interiorismo, desarrollos inmobiliarios y espacios comerciales.</p>
-      <p>Trabajo con estudios de arquitectura, diseñadores e inmobiliarias para transformar planos, conceptos y proyectos aún no construidos en imágenes claras, realistas y expresivas. Mi objetivo es comunicar el valor, la atmósfera y la intención de cada diseño.</p>
-      <p>Actualmente trabajo como renderista en Tierra Urbana, soy socio fundador de a3dstudio y colaboro de manera independiente en proyectos de visualización arquitectónica.</p>
-      <div class="profile-facts" aria-label="Datos profesionales">
-        <div><strong>+8</strong><span>AÑOS DE EXPERIENCIA</span></div>
-        <div><strong>3D</strong><span>MODELADO Y VISUALIZACIÓN</span></div>
-        <div><strong>CL</strong><span>SANTIAGO, CHILE</span></div>
-      </div>
-      <p class="profile-tools">3DS MAX · CORONA RENDER · PHOTOSHOP</p>
-    </div>
-  </section>
-  <section class="contact section-space" id="contacto" aria-labelledby="contact-title"><div class="contact-top"><p class="eyebrow">04 / CONTACTO</p><span>DANIEL ABECASIS</span></div><p class="contact-intro">Cada imagen comienza con una idea.</p><a href="https://www.instagram.com/a3dstudio_/" target="_blank" rel="noopener" class="contact-title-link"><h2 id="contact-title">Démosle <em>forma.</em></h2><span class="circle-arrow" aria-hidden="true"></span></a><div class="contact-bottom"><p>Cuéntame sobre tu próximo proyecto.<br>Hablemos de lo que quieres visualizar.</p><div class="socials"><a href="https://www.instagram.com/a3dstudio_/" target="_blank" rel="noopener">Instagram <span class="line-arrow" aria-hidden="true"></span></a><a href="https://www.linkedin.com/in/daniel-abecasis-fritis-a618125a/" target="_blank" rel="noopener">LinkedIn <span class="line-arrow" aria-hidden="true"></span></a><a href="https://danielabecasis.myportfolio.com/contact" target="_blank" rel="noopener">Formulario de contacto <span class="line-arrow" aria-hidden="true"></span></a></div></div></section>
-</main>
-<footer><span>© 2026 Daniel Abecasis Archviz</span><span>VISUALIZACIÓN ARQUITECTÓNICA</span><a href="#inicio">Volver arriba</a></footer>
-<dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">PORTAFOLIO / DANIEL ABECASIS</span><button class="close-dialog" aria-label="Cerrar proyecto">CERRAR</button></div><div class="dialog-heading"><div><p class="eyebrow" id="dialog-meta"></p><h2 id="dialog-title"></h2></div></div><div id="dialog-gallery"></div><div class="dialog-bottom"><button class="previous-project">Proyecto anterior</button><button class="next-project">Siguiente proyecto</button></div></dialog>
-<noscript><p class="noscript">Para explorar las galerías, activa JavaScript o <a href="https://danielabecasis.myportfolio.com/">visita el portafolio original</a>.</p></noscript>
-<template id="huasco-tour-template">  <section class="tour-preview" id="huasco-tour" aria-labelledby="huasco-tour-title">
-    <img src="assets/huasco-01.jpg" alt="Visualización del proyecto Huasco" loading="lazy" width="1920" height="1080">
-    <div class="tour-preview-copy">
-      <p class="eyebrow">HUASCO / EXPERIENCIA INMERSIVA</p>
-      <h2 id="huasco-tour-title">Tour <em>360°.</em></h2>
-      <p>Una nueva forma de recorrer el espacio, a tu propio ritmo.</p>
-      <span class="tour-status">Próximamente</span>
-    </div>
-  </section></template>
-</body>
-</html>
+header{z-index:5}
+#menu,nav{position:fixed;right:7%;box-shadow:0 2px 20px #141c131c}
+#menu{top:4.8vh}
+#proyectos{padding:0}
+.intro{padding:7vw 7%;margin:0;align-items:center}
+.intro h2{font-size:clamp(44px,6vw,98px)}
+#grid{display:block;background:#172019}
+.story{position:sticky;top:0;height:100svh;min-height:420px;overflow:hidden;color:white;background:#253225}
+.story img,.story:after{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.story:after{content:'';background:linear-gradient(180deg,#141b160a 35%,#0b120e2e 60%,#0d160fbe)}
+.story img{transform:scale(1.07);transition:transform 1.6s ease-out}
+.story.visible img{transform:scale(1)}
+.caption{position:absolute;z-index:1;bottom:10%;left:7%;right:7%;display:flex;align-items:end;justify-content:space-between;gap:24px;opacity:0;transform:translateY(45px);transition:opacity .7s .1s,transform .85s .1s}
+.visible .caption{opacity:1;transform:none}
+.caption h2{margin-top:18px;font-size:clamp(44px,6vw,105px);text-wrap:balance}
+.caption button{display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:16px}
+.caption button span{border:1px solid #fffc;border-radius:50%;width:58px;height:58px;display:grid;place-items:center;font-size:25px;transition:.25s}
+.caption button:hover span{color:#34402e;background:#f5f3ec}
+.story:focus-within .caption{opacity:1;transform:none}
+.down{display:flex;align-items:center;gap:12px;font-size:21px}
+.down small{font-size:12px;letter-spacing:.04em}
+#scene{animation:fade .7s ease-out}
+@keyframes fade{from{opacity:.5}to{opacity:1}}
+@media(max-width:720px){
+.intro{padding:64px 7%}.caption{flex-direction:column;align-items:start;bottom:9%}.caption button span{width:42px;height:42px;font-size:20px}.caption button{font-size:14px;gap:12px}.down{display:none}.caption h2{font-size:clamp(40px,11vw,62px)}.tiny{font-size:10px}.story img{object-position:50% 50%}
+}
+@media(prefers-reduced-motion:reduce){.story{position:relative}.story img,.caption,#scene{transition:none;animation:none;transform:none;opacity:1}}
 
+#archivo{padding:6vw 7%}summary{cursor:pointer;font-size:clamp(26px,3.5vw,65px);letter-spacing:-.05em}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:0 4vw;margin-top:30px}
+#list button{text-align:left;border-bottom:1px solid #60684855;padding:18px 0;font-size:19px;display:flex;justify-content:space-between}
+dialog[open]{display:block;padding:0;overflow:auto;background:#f5f3ec;color:#253225;overscroll-behavior:contain}
+.toolbar{position:sticky;top:0;background:#f5f3ec;z-index:2;padding:18px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26342730}
+.toolbar .close{position:static;color:white;flex-shrink:0;width:42px;height:42px}
+#heading{font-size:clamp(21px,3vw,44px);letter-spacing:-.05em}
+#tabs{display:flex;flex-wrap:wrap;gap:10px 24px;padding:20px 5%;background:#f5f3ec}
+#tabs:empty{display:none}
+#tabs button{padding:6px 0;border-bottom:2px solid transparent;color:#5c654a}
+#tabs button[aria-pressed=true]{border-color:currentColor;color:#1d291f}
+#pictures{padding:0 5% 4vw;display:grid;gap:24px}
+#pictures img{height:auto;max-height:82svh;object-fit:contain}
+#pictures a,#tour{display:block;padding:34px 5%;background:#283427;color:#faf8ed;font-size:24px}
+#tour{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#tour small{font-size:13px}
+#tour[hidden]{display:none}
+#return{margin:10px 5% 48px;border-bottom:1px solid;padding-bottom:6px}
+@media(max-width:720px){#list{grid-template-columns:1fr}#tabs{font-size:14px;gap:6px 16px}#pictures{padding:0 0 28px;gap:12px}#archivo{padding:48px 6%}.toolbar{padding:12px 5%}}
 
+/* Keep each render's native framing, including panoramic views. */
+.hero,.story{
+  height:auto;
+  min-height:0;
+  background:#1e251e;
+  cursor:pointer;
+}
+#scene,.story img{
+  position:relative;
+  width:100%;
+  height:auto;
+  max-height:100svh;
+  object-fit:contain;
+  transform:none;
+}
+.hero .copy{position:absolute;inset:auto;pointer-events:none}
+.hero:after,.story:after{pointer-events:none}
+header{pointer-events:none}
+header a,header button,header nav{pointer-events:auto}
+.story{top:0}
+.story img{transition:opacity .8s}
+.caption{bottom:7%}
+.caption h2{font-size:clamp(30px,4.8vw,88px)}
+@media(max-aspect-ratio:1/1),(max-width:720px){
+  header{position:relative;background:#253225;padding:20px 6%}
+  #menu{top:20px}
+  nav{top:76px}
+  .hero .bottom{position:relative;width:100%;left:auto;right:auto;bottom:auto;padding:18px 6%;gap:10px;background:#253225}
+  .hero .copy{grid-area:1/1;align-self:center;position:relative}
+  #scene,.hero:after{grid-area:1/1}
+  .hero:after{height:100%;position:absolute}
+  .hero{grid-template-columns:100%;grid-template-rows:auto auto}
+  .story{position:relative}
+  .story:after{display:none}
+  .caption{position:relative;inset:auto;flex-direction:row;align-items:center;padding:20px 6% 32px;gap:12px;background:#f5f3ec;color:#253225}
+  .caption h2{font-size:clamp(24px,5vw,42px);margin-top:8px}
+  .caption button{font-size:0;gap:0}
+  .caption button span{border-color:#606848;color:#606848}
+  .hero h1{font-size:11vw}
+  .hero .copy p{font-size:5vw}
+  .arrows{flex-shrink:0}
+}
+
+header{position:fixed;inset:0 0 auto;padding:0 5%;height:82px;color:#fff;transition:background .3s,color .3s}
+header.paper,.toolbar{background:rgba(250,249,245,.97);color:#263526}
+#menu{position:static;margin-left:auto}
+nav{top:76px;right:5%;color:#fff}
+#proyectos,#archivo,#servicios,#contacto{scroll-margin-top:82px}
+#grid{background:#faf9f5;padding:5vw 5% 9vw;overflow:clip}
+.story,.story:nth-child(even){display:grid;grid-template-columns:31% 65%;gap:4%;align-items:end;position:relative;inset:auto;background:none;color:#313b33;overflow:visible;margin:0 0 max(48px,5vw)}
+.story:nth-child(even){grid-template-columns:65% 31%}
+.story:last-child{margin:0}
+.story:after{display:none}
+.story img{grid-area:1/2;max-height:75svh;object-position:left center;transition:clip-path 1s cubic-bezier(.22,.7,.24,1),opacity .75s;clip-path:inset(0 0 0 100%);opacity:0}
+.story:nth-child(even) img{grid-area:1/1;object-position:right center;clip-path:inset(0 100% 0 0)}
+.story.visible img,.story:focus-within img{clip-path:inset(0);opacity:1}
+.story .caption{grid-area:1/1;position:relative;inset:auto;display:flex;align-items:start;flex-direction:column;gap:16px;background:none;padding:0;margin-bottom:-2vw;transform:translateY(30px);transition:opacity .6s .2s,transform .75s .2s}
+.story:nth-child(even) .caption{grid-area:1/2}
+.story.visible .caption,.story:focus-within .caption{transform:none;opacity:1}
+.caption>div{display:flex;flex-direction:column-reverse;gap:20px}
+.caption h2{font-size:clamp(32px,3.55vw,80px);letter-spacing:-.046em;line-height:1.08;color:#657f61;margin:0}
+.caption h2:after{content:'';display:block;width:42px;height:3px;background:currentColor;margin-top:12px;transition:width .45s}
+.story:hover h2:after{width:88px}
+.caption .tiny{font-size:clamp(14px,1.2vw,22px);letter-spacing:0;text-transform:none;color:#62665d}
+.caption button{font-size:14px;gap:12px}
+.caption button span{height:auto;width:auto;border:none;font-size:21px;color:#607852}
+.story:hover .caption button span{transform:translate(4px,-4px)}
+.toolbar{display:grid;grid-template-columns:1fr 2fr 1fr;gap:16px;min-height:82px}
+.toolbar .logo{justify-self:start}
+.toolbar .close{justify-self:end}
+#heading{text-align:center;font-size:clamp(20px,2.2vw,38px)}
+#tabs{justify-content:center}
+#pictures{padding-top:18px}
+#pictures img{transition:opacity .6s,transform .8s;opacity:0;transform:translateY(26px)}
+#pictures img.shown{opacity:1;transform:none}
+dialog[open]{animation:galleryFade .55s ease-out both}
+dialog[open] #heading,dialog[open] #tabs{
+  animation:galleryRise .85s .08s cubic-bezier(.2,.7,.25,1) both;
+}
+dialog[open] #pictures{
+  animation:galleryRise 1.15s .24s cubic-bezier(.2,.7,.25,1) both;
+}
+@keyframes galleryFade{from{opacity:0}to{opacity:1}}
+@keyframes galleryRise{
+  from{opacity:0;transform:translateY(min(8svh,72px))}
+  to{opacity:1;transform:none}
+}
+@media(max-width:720px){
+ header,.toolbar{height:68px;min-height:68px;padding:10px 5%}
+ header{background:#253225}
+ .hero{margin-top:68px}
+ .toolbar{grid-template-columns:auto 1fr auto;gap:10px}
+ .toolbar .name{display:none}
+ #heading{font-size:18px}
+ #grid{padding:8vw 5%}
+ .story,.story:nth-child(even){display:flex;flex-direction:column;gap:22px;margin:0 0 32px;align-items:stretch}
+ .story .caption{margin:0;gap:12px}
+ .story:nth-child(even) .caption{align-items:end;text-align:right}
+ .story:nth-child(even) h2:after{margin-left:auto}
+ .caption>div{gap:10px}
+ .caption h2{font-size:32px}
+ .story img{object-position:center}
+}
+@media(prefers-reduced-motion:reduce){
+ .story img,.story:nth-child(even) img,.story .caption,#pictures img{clip-path:none;opacity:1;transform:none}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+<header><a class="logo" href="#inicio"><span class="mark">da</span><span class="name">Daniel Abecasis<small>Archviz</small></span></a><button id="menu" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button><nav hidden><a href="#proyectos">Proyectos</a><a href="#archivo">Archivo</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
+<main><section class="hero" id="inicio"><img id="scene" alt=""><div class="copy"><h1>Arquitectura,</h1><p>antes de existir.</p></div><div class="bottom"><button id="openProject"></button><a class="down" href="#proyectos" aria-label="Bajar a proyectos"><small>Explorar proyectos</small> ↓</a><div class="arrows"><button aria-label="Proyecto anterior" data-move="-1">←</button><button aria-label="Proyecto siguiente" data-move="1">→</button></div></div></section>
+<section id="proyectos"><div class="intro"><h2>Proyectos<br><em>seleccionados</em></h2><p>Visualización arquitectónica de interiores, edificios residenciales y espacios comerciales.</p></div><div id="grid"></div></section>
+<details id="archivo"><summary>Archivo de proyectos</summary><div id="list"></div></details><section id="servicios"><img id="detail" alt="Interior de Casa Marbella"><div><h2>Servicios</h2><p>Renders de exteriores</p><p>Visualización de interiores</p><p>Plantas ilustradas</p><p>Recorridos virtuales 360°</p></div></section></main>
+<footer id="contacto"><h2>Hablemos de<br><em>tu próximo proyecto.</em></h2><a href="https://danielabecasis.myportfolio.com/contact" target="_blank" rel="noopener">Contacto ↗</a><a href="https://www.instagram.com/a3dstudio_/" target="_blank" rel="noopener">Instagram ↗</a><a href="#inicio">Volver arriba ↑</a></footer>
+<dialog aria-labelledby="heading">
+<div class="toolbar"><h2 id="heading"></h2><button class="close" aria-label="Cerrar proyecto">×</button></div>
+<div id="tabs"></div><div id="pictures"></div><div id="tour" hidden>Tour 360° <small>Próximamente</small></div><button id="return">Volver al recorrido ↑</button>
+</dialog><script>
+const projects=[{"slug":"edificio-camoens-vitacura","title":"Edificio Camoens (Vitacura)","gallery":["assets/edificio-camoens-vitacura-dbd54cc25ad4.jpg","assets/edificio-camoens-vitacura-d3d164bbd428.jpg","assets/edificio-camoens-vitacura-e6976a1e1508.jpg"],"tours":[],"year":2026,"category":"Arquitectura","image":"assets/edificio-camoens-vitacura-f3f2bcdedf40.jpg","featured":true,"size":[1920,2310]},{"slug":"vicente-huidobro","title":"Vicente Huidobro","gallery":["assets/vicente-huidobro-01.jpg","assets/vicente-huidobro-02.jpg","assets/vicente-huidobro-03.jpg","assets/vicente-huidobro-04.jpg","assets/vicente-huidobro-05.jpg"],"tours":[],"year":2026,"category":"Arquitectura","image":"assets/vicente-huidobro-01.jpg","featured":true,"size":[1200,726]},{"slug":"paseo-san-damian","title":"Paseo San Damián","gallery":["assets/paseo-san-damian-01.jpg","assets/paseo-san-damian-02.jpg","assets/paseo-san-damian-03.jpg","assets/paseo-san-damian-04.jpg","assets/paseo-san-damian-05.jpg","assets/paseo-san-damian-06.jpg"],"tours":[],"year":2026,"category":"Arquitectura","image":"assets/paseo-san-damian-01.jpg","featured":true,"size":[1200,880]},{"slug":"strip-center-chicureo-v2","title":"Strip Center Chicureo V2","gallery":["assets/strip-center-chicureo-v2-0a8b8a01f432.jpg","assets/strip-center-chicureo-v2-3eb2606b2135.jpg","assets/strip-center-chicureo-v2-2829bbaf2f72.jpg","assets/strip-center-chicureo-v2-cc1b3732324f.jpg","assets/strip-center-chicureo-v2-ee0fcdf18b1a.jpg","assets/strip-center-chicureo-v2-678034708038.jpg","assets/strip-center-chicureo-v2-678034708038.jpg","assets/strip-center-chicureo-v2-a3e711536e00.jpg","assets/strip-center-chicureo-v2-23d579b05168.jpg"],"tours":[],"year":2026,"category":"Comercial","image":"assets/strip-center-chicureo-v2-0a8b8a01f432.jpg","featured":true,"size":[1920,1153]},{"slug":"el-rodeo","title":"El Rodeo","gallery":["assets/el-rodeo-01.jpg","assets/el-rodeo-02.jpg"],"tours":[],"year":2026,"category":"Arquitectura","image":"assets/el-rodeo-01.jpg","featured":true,"size":[1200,912]},{"slug":"strip-center-chicureo-1","title":"Strip Center Chicureo","gallery":["assets/strip-center-chicureo-1-01.jpg","assets/strip-center-chicureo-1-02.jpg","assets/strip-center-chicureo-1-03.jpg","assets/strip-center-chicureo-1-04.jpg"],"tours":[],"year":2026,"category":"Comercial","image":"assets/strip-center-chicureo-1-01.jpg","featured":true,"size":[1200,720]},{"slug":"strip-center-puerto-montt","title":"Strip Center Puerto Montt","gallery":["assets/strip-center-puerto-montt-01.jpg","assets/strip-center-puerto-montt-02.jpg","assets/strip-center-puerto-montt-03.jpg","assets/strip-center-puerto-montt-04.jpg","assets/strip-center-puerto-montt-05.jpg","assets/strip-center-puerto-montt-06.jpg","assets/strip-center-puerto-montt-07.jpg","assets/strip-center-puerto-montt-08.jpg","assets/strip-center-puerto-montt-09.jpg"],"tours":[],"year":2025,"category":"Comercial","image":"assets/strip-center-puerto-montt-01.jpg","featured":true,"size":[1200,880]},{"slug":"nazca","title":"Nazca","gallery":["assets/nazca-01.jpg","assets/nazca-02.jpg","assets/nazca-03.jpg","assets/nazca-04.jpg","assets/nazca-05.jpg","assets/nazca-06.jpg"],"tours":[],"year":2025,"category":"Arquitectura","image":"assets/nazca-01.jpg","featured":true,"size":[1200,675]},{"slug":"huasco","title":"Huasco","gallery":["assets/huasco-01.jpg","assets/huasco-02.jpg","assets/huasco-03.webp","assets/huasco-04.webp","assets/huasco-05.jpg","assets/huasco-06.jpg"],"tours":[],"year":2025,"category":"Arquitectura","image":"assets/huasco-01.jpg","featured":true,"sections":[{"slug":"espacios-comunes","title":"Espacios comunes","gallery":["assets/espacios-comunes-01.jpg","assets/espacios-comunes-02.jpg","assets/espacios-comunes-03.jpg","assets/espacios-comunes-04.jpg","assets/espacios-comunes-05.jpg","assets/espacios-comunes-06.jpg","assets/espacios-comunes-07.jpg","assets/espacios-comunes-08.jpg","assets/espacios-comunes-09.jpg","assets/espacios-comunes-10.jpg"],"tours":[],"coverIndex":1},{"slug":"dpto-326","title":"Depto 406","gallery":["assets/dpto-326-01.webp","assets/dpto-326-02.webp","assets/dpto-326-03.webp","assets/dpto-326-04.webp","assets/dpto-326-05.jpg","assets/dpto-326-06.jpg","assets/dpto-326-07.jpg","assets/dpto-326-08.jpg","assets/dpto-326-09.webp"],"tours":[],"coverIndex":2},{"slug":"depto-pb-1024","title":"Depto PB 124","gallery":["assets/depto-pb-1024-01.jpg","assets/depto-pb-1024-02.jpg","assets/depto-pb-1024-03.jpg","assets/depto-pb-1024-04.jpg","assets/depto-pb-1024-05.jpg"],"tours":[],"coverIndex":3},{"slug":"plantas-ilustradas-1","title":"Plantas ilustradas","gallery":["assets/plantas-ilustradas-1-01.png","assets/plantas-ilustradas-1-02.png","assets/plantas-ilustradas-1-03.png","assets/plantas-ilustradas-1-04.png","assets/plantas-ilustradas-1-05.png","assets/plantas-ilustradas-1-06.png","assets/plantas-ilustradas-1-07.png","assets/plantas-ilustradas-1-08.png","assets/plantas-ilustradas-1-09.png","assets/plantas-ilustradas-1-10.png","assets/plantas-ilustradas-1-11.png","assets/plantas-ilustradas-1-12.png","assets/plantas-ilustradas-1-13.png","assets/plantas-ilustradas-1-14.png","assets/plantas-ilustradas-1-15.png","assets/plantas-ilustradas-1-16.webp"],"tours":[],"coverIndex":4},{"slug":"masterplan","title":"Masterplan","gallery":["assets/masterplan-01.jpg","assets/masterplan-02.jpg","assets/masterplan-03.jpg","assets/masterplan-04.jpg","assets/masterplan-05.jpg","assets/masterplan-06.jpg"],"tours":[],"coverIndex":5}],"size":[1200,801]},{"slug":"edificio-echenique","title":"Edificio Echeñique","gallery":["assets/edificio-echenique-01.jpg","assets/edificio-echenique-02.jpg"],"tours":[],"year":2025,"category":"Arquitectura","image":"assets/edificio-echenique-01.jpg","featured":true,"size":[1200,675]},{"slug":"departamento-maitencillo","title":"Departamento Maitencillo","gallery":["assets/departamento-maitencillo-01.jpg","assets/departamento-maitencillo-02.jpg","assets/departamento-maitencillo-03.jpg","assets/departamento-maitencillo-04.jpg","assets/departamento-maitencillo-05.jpg"],"tours":[],"year":2025,"category":"Interiores","image":"assets/departamento-maitencillo-01.jpg","featured":true,"size":[1200,880]},{"slug":"strip-center","title":"Strip Center","gallery":["assets/strip-center-01.jpg","assets/strip-center-02.jpg","assets/strip-center-03.jpg","assets/strip-center-04.jpg","assets/strip-center-05.jpg"],"tours":[],"year":2025,"category":"Comercial","image":"assets/strip-center-01.jpg","featured":true,"size":[1200,880]},{"slug":"strip-center-chicureo","title":"Strip Center Chicureo — Estudio","gallery":["assets/strip-center-chicureo-01.jpg","assets/strip-center-chicureo-02.webp"],"tours":[],"year":2026,"category":"Comercial","image":"assets/strip-center-chicureo-01.jpg","featured":true,"size":[1200,879]},{"slug":"hall-ascensores","title":"Hall ascensores","gallery":["assets/hall-ascensores-01.jpg","assets/hall-ascensores-02.jpg","assets/hall-ascensores-03.jpg"],"tours":[],"year":2025,"category":"Interiores","image":"assets/hall-ascensores-01.jpg","featured":true,"size":[1200,880]},{"slug":"el-venado","title":"El Venado","gallery":["assets/el-venado-01.jpg","assets/el-venado-02.jpg","assets/el-venado-03.jpg"],"tours":[],"year":2025,"category":"Arquitectura","image":"assets/el-venado-01.jpg","featured":true,"size":[1200,786]},{"slug":"antofagasta-ii","title":"Antofagasta II","gallery":["assets/antofagasta-ii-01.jpg","assets/antofagasta-ii-02.jpg","assets/antofagasta-ii-03.jpg","assets/antofagasta-ii-04.jpg","assets/antofagasta-ii-05.jpg"],"tours":[],"year":2025,"category":"Arquitectura","image":"assets/antofagasta-ii-01.jpg","featured":true,"size":[1200,843]},{"slug":"montemar","title":"Montemar","gallery":["assets/montemar-01.jpg","assets/montemar-02.jpg","assets/montemar-03.jpg","assets/montemar-04.jpg","assets/montemar-05.jpg","assets/montemar-06.jpg","assets/montemar-07.jpg","assets/montemar-08.jpg"],"tours":[],"year":2025,"category":"Arquitectura","image":"assets/montemar-01.jpg","featured":true,"size":[1200,675]},{"slug":"maitencillo","title":"Maitencillo","gallery":["assets/maitencillo-01.jpg","assets/maitencillo-02.jpg","assets/maitencillo-03.jpg","assets/maitencillo-04.jpg","assets/maitencillo-05.jpg","assets/maitencillo-06.jpg"],"tours":[],"featured":false,"category":"Arquitectura","year":2025,"image":"assets/maitencillo-01.jpg"},{"slug":"plantas-ilustradas","title":"Plantas Ilustradas","gallery":["assets/plantas-ilustradas-01.png","assets/plantas-ilustradas-02.png","assets/plantas-ilustradas-03.png","assets/plantas-ilustradas-04.webp","assets/plantas-ilustradas-05.webp","assets/plantas-ilustradas-06.webp","assets/plantas-ilustradas-07.png","assets/plantas-ilustradas-08.png","assets/plantas-ilustradas-09.png","assets/plantas-ilustradas-10.jpg"],"tours":[],"featured":false,"category":"Arquitectura","year":2025,"image":"assets/plantas-ilustradas-01.png"},{"slug":"spot-residence","title":"Spot Residence","gallery":["assets/spot-residence-01.webp","assets/spot-residence-02.webp","assets/spot-residence-03.webp","assets/spot-residence-04.webp","assets/spot-residence-05.jpg","assets/spot-residence-06.webp"],"tours":[],"featured":false,"category":"Arquitectura","year":2025,"image":"assets/spot-residence-01.webp","sections":[{"slug":"fachada","title":"Fachada","gallery":["assets/fachada-01.webp","assets/fachada-02.jpg"],"tours":[],"coverIndex":0},{"slug":"hann-aceso","title":"Hall de acceso","gallery":["assets/hann-aceso-01.jpg","assets/hann-aceso-02.jpg","assets/hann-aceso-03.jpg","assets/hann-aceso-04.jpg","assets/hann-aceso-05.jpg","assets/hann-aceso-06.jpg","assets/hann-aceso-07.jpg"],"tours":[],"coverIndex":1},{"slug":"sala-multiuso","title":"Sala multiuso","gallery":["assets/sala-multiuso-01.webp","assets/sala-multiuso-02.webp","assets/sala-multiuso-03.webp","assets/sala-multiuso-04.webp","assets/sala-multiuso-05.webp","assets/sala-multiuso-06.webp","assets/sala-multiuso-07.webp","assets/sala-multiuso-08.jpg","assets/sala-multiuso-09.jpg","assets/sala-multiuso-10.jpg","assets/sala-multiuso-11.jpg"],"tours":[],"coverIndex":2},{"slug":"gym","title":"Gimnasio","gallery":["assets/gym-01.webp","assets/gym-02.webp","assets/gym-03.webp","assets/gym-04.webp","assets/gym-05.webp","assets/gym-06.webp","assets/gym-07.webp","assets/gym-08.webp","assets/gym-09.webp","assets/gym-10.webp","assets/gym-11.webp","assets/gym-12.webp"],"tours":[],"coverIndex":3},{"slug":"rooftop","title":"Rooftop","gallery":["assets/rooftop-01.jpg","assets/rooftop-02.jpg","assets/rooftop-03.jpg","assets/rooftop-04.jpg","assets/rooftop-05.jpg","assets/rooftop-06.jpg","assets/rooftop-07.jpg","assets/rooftop-08.jpg","assets/rooftop-09.jpg","assets/rooftop-10.jpg","assets/rooftop-11.jpg","assets/rooftop-12.jpg","assets/rooftop-13.jpg","assets/rooftop-14.jpg","assets/rooftop-15.jpg","assets/rooftop-16.jpg","assets/rooftop-17.jpg","assets/rooftop-18.jpg","assets/rooftop-19.jpg","assets/rooftop-20.jpg","assets/rooftop-21.jpg","assets/rooftop-22.JPG","assets/rooftop-23.jpg"],"tours":[],"coverIndex":4},{"slug":"hall-acensores","title":"Hall de ascensores","gallery":["assets/hall-acensores-01.webp","assets/hall-acensores-02.webp","assets/hall-acensores-03.webp","assets/hall-acensores-04.webp","assets/hall-acensores-05.webp","assets/hall-acensores-06.webp"],"tours":[],"coverIndex":5}]},{"slug":"casa-marbella","title":"Casa Shehadi","gallery":["assets/casa-marbella-01.jpg","assets/casa-marbella-02.webp","assets/casa-marbella-03.webp","assets/casa-marbella-04.webp","assets/casa-marbella-05.webp","assets/casa-marbella-06.webp","assets/casa-marbella-07.webp","assets/casa-marbella-08.webp","assets/casa-marbella-09.webp","assets/casa-marbella-10.webp","assets/casa-marbella-11.webp","assets/casa-marbella-12.webp","assets/casa-marbella-13.jpg","assets/casa-marbella-14.jpg","assets/casa-marbella-15.webp","assets/casa-marbella-16.webp","assets/casa-marbella-17.webp","assets/casa-marbella-18.webp","assets/casa-marbella-19.webp","assets/casa-marbella-20.webp","assets/casa-marbella-21.jpg","assets/casa-marbella-22.webp"],"tours":[],"featured":false,"category":"Arquitectura","year":2025,"image":"assets/casa-marbella-01.jpg"},{"slug":"legacy","title":"Legacy","gallery":["assets/legacy-01.webp","assets/legacy-02.webp","assets/legacy-03.webp","assets/legacy-04.webp","assets/legacy-05.webp","assets/legacy-06.webp","assets/legacy-07.webp","assets/legacy-08.webp","assets/legacy-09.webp"],"tours":[],"featured":false,"category":"Arquitectura","year":2025,"image":"assets/legacy-01.webp"},{"slug":"casa-marbella-1","title":"Casa Marbella","gallery":["assets/casa-marbella-1-01.webp","assets/casa-marbella-1-02.webp","assets/casa-marbella-1-03.jpg","assets/casa-marbella-1-04.jpg","assets/casa-marbella-1-05.jpg","assets/casa-marbella-1-06.jpg","assets/casa-marbella-1-07.jpg","assets/casa-marbella-1-08.jpg","assets/casa-marbella-1-09.jpg","assets/casa-marbella-1-10.jpg","assets/casa-marbella-1-11.jpg","assets/casa-marbella-1-12.jpg","assets/casa-marbella-1-13.jpg","assets/casa-marbella-1-14.jpg","assets/casa-marbella-1-15.jpg","assets/casa-marbella-1-16.jpg","assets/casa-marbella-1-17.jpg","assets/casa-marbella-1-18.jpg","assets/casa-marbella-1-19.jpg","assets/casa-marbella-1-20.jpg","assets/casa-marbella-1-21.webp"],"tours":[],"featured":false,"category":"Arquitectura","year":2025,"image":"assets/casa-marbella-1-01.webp"},{"slug":"hhowroom-italkraft","title":"Showroom Italkraft","gallery":["assets/hhowroom-italkraft-01.webp","assets/hhowroom-italkraft-02.webp","assets/hhowroom-italkraft-03.webp"],"tours":[],"featured":false,"category":"Interiores","year":2025,"image":"assets/hhowroom-italkraft-01.webp"},{"slug":"renders-container","title":"Renders container","gallery":["assets/renders-container-01.webp","assets/renders-container-02.png","assets/renders-container-03.webp","assets/renders-container-04.webp","assets/renders-container-05.png","assets/renders-container-06.png","assets/renders-container-07.png","assets/renders-container-08.webp","assets/renders-container-09.png","assets/renders-container-10.png","assets/renders-container-11.webp"],"tours":[],"featured":false,"category":"Arquitectura","year":2024,"image":"assets/renders-container-01.webp"},{"slug":"renders-fachadas","title":"Renders Fachadas","gallery":["assets/renders-fachadas-01.jpg","assets/renders-fachadas-02.jpg","assets/renders-fachadas-03.JPG","assets/renders-fachadas-04.JPG","assets/renders-fachadas-05.JPG","assets/renders-fachadas-06.JPG","assets/renders-fachadas-07.jpg","assets/renders-fachadas-08.JPG","assets/renders-fachadas-09.JPG","assets/renders-fachadas-10.JPG"],"tours":[],"featured":false,"category":"Arquitectura","year":2025,"image":"assets/renders-fachadas-01.jpg"},{"slug":"la-faja-puerto-montt","title":"La Faja","gallery":["assets/la-faja-puerto-montt-01.webp","assets/la-faja-puerto-montt-02.webp","assets/la-faja-puerto-montt-03.jpg","assets/la-faja-puerto-montt-04.jpg","assets/la-faja-puerto-montt-05.png","assets/la-faja-puerto-montt-06.jpg"],"tours":[],"featured":false,"category":"Arquitectura","year":2023,"image":"assets/la-faja-puerto-montt-01.webp"},{"slug":"terraza-costanera","title":"Terraza Costanera","gallery":["assets/terraza-costanera-01.jpg","assets/terraza-costanera-02.JPG","assets/terraza-costanera-03.JPG"],"tours":[],"featured":false,"category":"Interiores","year":2023,"image":"assets/terraza-costanera-01.jpg"},{"slug":"edificio-tempus","title":"Edificio Tempus","gallery":[],"tours":[{"title":"Video del proyecto","url":"https://www-ccv.adobe.io/v1/player/ccv/E7s_yb4uUqX/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View"}],"featured":false,"category":"Arquitectura","year":2023,"image":"assets/6333aff8465f267c.jpg"},{"slug":"townhouses-terralta-los-dominicos","title":"Townhouses Terralta Los Dominicos","gallery":["assets/townhouses-terralta-los-dominicos-01.webp","assets/townhouses-terralta-los-dominicos-02.webp","assets/townhouses-terralta-los-dominicos-03.webp","assets/townhouses-terralta-los-dominicos-04.webp","assets/townhouses-terralta-los-dominicos-05.webp","assets/townhouses-terralta-los-dominicos-06.webp","assets/townhouses-terralta-los-dominicos-07.jpg","assets/townhouses-terralta-los-dominicos-08.webp","assets/townhouses-terralta-los-dominicos-09.webp"],"tours":[],"featured":false,"category":"Arquitectura","year":2023,"image":"assets/townhouses-terralta-los-dominicos-01.webp"},{"slug":"edificio-terra","title":"Edificio Terra","gallery":["assets/edificio-terra-01.webp","assets/edificio-terra-02.webp","assets/edificio-terra-03.webp","assets/edificio-terra-04.webp","assets/edificio-terra-05.webp"],"tours":[],"featured":false,"category":"Arquitectura","year":2022,"image":"assets/edificio-terra-01.webp"},{"slug":"edificio-lux-nunoa","title":"Edificio Lux Ñuñoa","gallery":["assets/edificio-lux-nunoa-01.webp","assets/edificio-lux-nunoa-02.webp"],"tours":[],"featured":false,"category":"Arquitectura","year":2022,"image":"assets/edificio-lux-nunoa-01.webp","sections":[{"slug":"townhouse-lux","title":"Townhouse Lux","gallery":["assets/townhouse-lux-01.JPG","assets/townhouse-lux-02.webp","assets/townhouse-lux-03.JPG","assets/townhouse-lux-04.jpg","assets/townhouse-lux-05.jpg","assets/townhouse-lux-06.JPG","assets/townhouse-lux-07.webp","assets/townhouse-lux-08.webp","assets/townhouse-lux-09.JPG","assets/townhouse-lux-10.JPG","assets/townhouse-lux-11.webp","assets/townhouse-lux-12.jpg","assets/townhouse-lux-13.webp","assets/townhouse-lux-14.webp"],"tours":[],"coverIndex":0},{"slug":"depto-tipo-a","title":"Depto tipo A","gallery":["assets/depto-tipo-a-01.jpg","assets/depto-tipo-a-02.jpg","assets/depto-tipo-a-03.webp","assets/depto-tipo-a-04.webp","assets/depto-tipo-a-05.webp","assets/depto-tipo-a-06.webp","assets/depto-tipo-a-07.webp","assets/depto-tipo-a-08.webp","assets/depto-tipo-a-09.webp","assets/depto-tipo-a-10.webp","assets/depto-tipo-a-11.webp"],"tours":[],"coverIndex":1}]},{"slug":"flandes","title":"Barrio Flandes","gallery":["assets/flandes-01.webp","assets/flandes-02.webp","assets/flandes-03.webp","assets/flandes-04.webp","assets/flandes-05.webp","assets/flandes-06.webp","assets/flandes-07.webp","assets/flandes-08.webp","assets/flandes-09.webp","assets/flandes-10.webp","assets/flandes-11.webp","assets/flandes-12.webp","assets/flandes-13.webp","assets/flandes-14.webp","assets/flandes-15.webp","assets/flandes-16.webp","assets/flandes-17.webp","assets/flandes-18.webp"],"tours":[{"title":"Video del proyecto","url":"https://www-ccv.adobe.io/v1/player/ccv/4F-23zrANm-/embed?bgcolor=%23191919&lazyLoading=true&api_key=BehancePro2View"}],"featured":false,"category":"Arquitectura","year":2023,"image":"assets/flandes-01.webp"},{"slug":"portal-la-foresta","title":"Portal La Foresta","gallery":["assets/portal-la-foresta-01.jpg","assets/portal-la-foresta-02.jpg","assets/portal-la-foresta-03.jpg","assets/portal-la-foresta-04.webp","assets/portal-la-foresta-05.webp","assets/portal-la-foresta-06.webp","assets/portal-la-foresta-07.webp","assets/portal-la-foresta-08.webp","assets/portal-la-foresta-09.webp","assets/portal-la-foresta-10.jpg","assets/portal-la-foresta-11.jpg","assets/portal-la-foresta-12.jpg","assets/portal-la-foresta-13.jpg","assets/portal-la-foresta-14.jpg","assets/portal-la-foresta-15.jpg"],"tours":[],"featured":false,"category":"Arquitectura","year":2022,"image":"assets/portal-la-foresta-01.jpg"}];
+const featured=projects.filter(p=>p.featured);
+const get=selector=>document.querySelector(selector);
+const modal=get('dialog');
+const nav=get('nav');
+let slide=2;
+function setMenu(open){
+  nav.hidden=!open;
+  get('#menu').setAttribute('aria-expanded',String(open));
+}
+get('#menu').onclick=()=>setMenu(nav.hidden);
+nav.onclick=event=>{
+  if(event.target.hash==='#archivo')get('#archivo').open=true;
+  setMenu(false);
+};
+const coverCopy={
+  'edificio-camoens-vitacura':['Llegar a casa','empieza en la vereda.'],
+  'vicente-huidobro':['Entre edificios,','un jardín compartido.'],
+  'paseo-san-damian':['Arquitectura,','antes de existir.'],
+  'strip-center-chicureo-v2':['A cielo abierto,','un paseo entre jardines.'],
+  'el-rodeo':['La sombra','dibuja el volumen.'],
+  'strip-center-chicureo-1':['Una pausa','en el camino.'],
+  'strip-center-puerto-montt':['Bajo un alero,','la calle continúa.'],
+  'nazca':['Ritmo y luz','en cada balcón.'],
+  'huasco':['El mar,','al final de la calle.'],
+  'edificio-echenique':['Un árbol,','otra escala para la fachada.'],
+  'departamento-maitencillo':['Luz de costa','alrededor de la mesa.'],
+  'strip-center':['La montaña','marca el horizonte.'],
+  'strip-center-chicureo':['Un paseo','a escala de barrio.'],
+  'hall-ascensores':['Luz indirecta,','un recorrido en calma.'],
+  'el-venado':['Entre copas','asoma la ciudad.'],
+  'antofagasta-ii':['En altura,','el cielo se abre.'],
+  'montemar':['Líneas largas,','un horizonte abierto.']
+};
+const copy=get('.hero .copy');
+copy.setAttribute('aria-live','polite');
+copy.setAttribute('aria-atomic','true');
+function hero(){
+  const project=featured[slide];
+  const [title,subtitle]=coverCopy[project.slug];
+  copy.querySelector('h1').textContent=title;
+  copy.querySelector('p').textContent=subtitle;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    copy.getAnimations().forEach(animation=>animation.cancel());
+    copy.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
+      {duration:650,easing:'ease-out'});
+  }
+  get('#scene').src=slide===2?project.gallery[4]:slide===0?project.gallery[1]:project.image;
+  get('#scene').alt=project.title;
+  get('#openProject').textContent=project.title+'  ↗';
+}
+function move(step){
+  slide=(slide+step+featured.length)%featured.length;
+  hero();
+}
+document.querySelectorAll('[data-move]').forEach(button=>button.onclick=()=>move(Number(button.dataset.move)));
+document.onkeydown=event=>{
+  if(event.key==='Escape')setMenu(false);
+  if(modal.open)return;
+  if(event.key==='ArrowRight')move(1);
+  if(event.key==='ArrowLeft')move(-1);
+};
+get('#openProject').onclick=()=>openGallery(slide);
+get('.hero').onclick=event=>{
+  if(!event.target.closest('button,a'))openGallery(slide);
+};
+get('.close').onclick=get('#return').onclick=()=>modal.close();
+modal.onclose=()=>document.body.style.overflow='';
+
+const header=get('header');
+function updateLogo(){
+  header.classList.toggle('paper',get('.hero').getBoundingClientRect().bottom<header.offsetHeight);
+}
+window.addEventListener('scroll',updateLogo,{passive:true});
+window.addEventListener('resize',updateLogo);
+updateLogo();
+const brand=get('.logo').cloneNode(true);
+brand.onclick=()=>modal.close();
+get('.toolbar').prepend(brand);
+const reveal=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.isIntersecting){
+      entry.target.classList.add('shown');
+      reveal.unobserve(entry.target);
+    }
+  }
+},{root:modal,threshold:0});
+function openGallery(index){
+  setMenu(false);
+  const project=projects[index];
+  const tabs=get('#tabs');
+  tabs.replaceChildren();
+  get('#heading').textContent=project.title;
+  const groups=project.sections?[...project.sections]:[];
+  const main=project.gallery.filter((file,i)=>!groups.some(group=>group.coverIndex===i));
+  if(main.length||project.tours.length)groups.unshift({title:'Exteriores',gallery:main,tours:project.tours});
+  function display(group){
+    const pictures=get('#pictures');
+    reveal.disconnect();
+    pictures.replaceChildren();
+    get('#tour').hidden=project.slug!=='huasco';
+    for(const button of tabs.children)button.setAttribute('aria-pressed',String(button.textContent===group.title));
+    group.gallery.forEach((file,i)=>{
+      const img=new Image();
+      img.loading=i?'lazy':'eager';
+      img.style.aspectRatio='16/9'; img.onload=()=>img.style.aspectRatio='auto'; img.src=file;
+      img.alt=[project.title,groups.length>1?group.title:'','Vista '+(i+1)].filter(Boolean).join(' · ');
+      pictures.append(img);
+      reveal.observe(img);
+    });
+    for(const video of group.tours||[]){
+      const link=document.createElement('a');
+      link.href=video.url;
+      link.target='_blank';
+      link.rel='noopener';
+      link.textContent=video.title+' ↗';
+      pictures.append(link);
+    }
+    modal.scrollTop=0;
+  }
+  if(groups.length>1)for(const group of groups){
+    const button=document.createElement('button');
+    button.textContent=group.title;
+    button.onclick=()=>display(group);
+    tabs.append(button);
+  }
+  display(groups[0]);
+  modal.showModal();
+  document.body.style.overflow='hidden';
+}
+projects.forEach((project,index)=>{
+  if(project.featured)return;
+  const button=document.createElement('button');
+  button.textContent=project.title;
+  const arrow=document.createElement('span');
+  arrow.textContent='↗';
+  button.append(arrow);
+  button.onclick=()=>openGallery(index);
+  get('#list').append(button);
+});
+
+const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+    if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+  }
+},{threshold:[0,.23,.5]});
+featured.forEach((project,index)=>{
+  const story=document.createElement('article');
+  story.className='story';
+  story.innerHTML='<img loading="lazy" alt=""><div class="caption"><div><p class="tiny"></p><h2></h2></div><button>Ver proyecto <span aria-hidden="true">↗</span></button></div>';
+  story.querySelector('img').src=project.image;
+  const image=story.querySelector('img');
+  [image.width,image.height]=index===0?[1280,721]:project.size;
+  image.alt=project.title;
+  story.querySelector('h2').textContent=project.title;
+  story.querySelector('p').textContent=[project.category,project.year].filter(Boolean).join(' · ');
+  story.querySelector('button').setAttribute('aria-label','Ver proyecto '+project.title);
+  story.onclick=()=>openGallery(index);
+  get('#grid').append(story);
+  observer.observe(story);
+});
+get('#detail').src=projects[22].gallery[1];
+hero();
+
+</script></html>
