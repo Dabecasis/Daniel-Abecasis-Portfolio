@@ -185,11 +185,83 @@ dialog[open] #pictures{
 .arrow.left{transform:rotate(180deg)}
 .story:not(.visible):not(:focus-within) img,.story:not(.visible):not(:focus-within) .caption,#pictures img:not(.shown){transition:none}
 #heading:focus{outline:none}
+
+#grid{padding-bottom:0}
+#grid .story:last-child{margin-bottom:0}
+.more-wrap{text-align:center;padding:clamp(44px,6vw,95px) 5%;background:#faf9f5}
+#more{display:inline-flex;align-items:center;gap:32px;padding:16px 26px;border:1px solid #66765b;border-radius:40px;color:#35452e;transition:background .3s,color .3s}
+#more:hover{background:#35452e;color:white}
+#more:after{content:'+';font-size:21px;line-height:1}
+#more[aria-expanded=true]:after{content:'−'}
+#more-projects:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 3vw;padding:6vw 5% 0;background:#faf9f5}
+.extra{text-align:left;align-self:start;scroll-margin-top:102px}
+.extra img{width:100%;aspect-ratio:16/10;object-fit:contain;background:#eeece5}
+.extra span{display:flex;justify-content:space-between;align-items:center;color:#526747;font-size:clamp(20px,2vw,34px);letter-spacing:-.04em;margin-top:14px}
+.extra .arrow{font-size:20px}
+.extra.video{align-self:stretch;padding:7%;background:#283126}
+.extra.video span{color:white}
+.extra.video small{color:#d1d6b9}
+#mirada,#trayectoria{scroll-margin-top:82px}
+.perspective,.profile{display:grid;grid-template-columns:1fr 1fr;background:#f2efe8;color:#222823}
+.perspective{background:#282f26;color:#f8f5ef;margin:0 2%}
+.perspective-image{position:relative;min-height:460px}
+.perspective-image img{position:absolute;inset:0;height:100%;object-fit:cover}
+.perspective-image span{position:absolute;left:6%;bottom:5%;background:#151a17a8;padding:10px;color:white;font-size:9px;letter-spacing:.09em}
+.perspective-copy{padding:clamp(45px,7vw,130px) 6vw}
+.perspective h2,.profile h2{font:normal clamp(34px,4.1vw,80px)/1.07 Georgia,serif;letter-spacing:-.055em;margin:34px 0}
+.perspective em,.profile em{font-style:italic;color:#d0ceaa}
+.profile em{color:#616b4d}
+.perspective p,.profile p{font-size:clamp(14px,1.06vw,18px);line-height:1.85;margin-bottom:18px}
+.perspective .eyebrow,.profile .eyebrow{font-size:11px;letter-spacing:.17em;margin:0}
+.perspective .eyebrow{color:#d0ceaa}
+.disciplines,.profile-facts{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #ffffff40;padding-top:25px;margin-top:44px;font-size:9px;letter-spacing:.1em}
+.profile{grid-template-columns: .8fr 1.2fr;gap:8vw;align-items:center;padding:9vw 7%}
+.profile-photo{aspect-ratio:1.055;background:url('assets/daniel-abecasis-profile.png') left top/261.8% auto no-repeat;filter:saturate(.72)}
+.profile-photo-wrap span,.profile .profile-tools{display:block;margin-top:15px;font-size:9px;letter-spacing:.12em;color:#62675b}
+.profile .profile-lead{font:normal clamp(20px,1.9vw,34px)/1.4 Georgia,serif;letter-spacing:-.02em}
+.profile-facts{border-block:1px solid #26342733;padding-block:24px;flex-wrap:nowrap;color:#606848}
+.profile-facts div{flex:1}
+.profile-facts strong{display:block;font:normal 34px Georgia,serif;margin-bottom:7px}
+@media(max-width:760px){
+ .profile,.perspective{grid-template-columns:1fr}
+ .perspective-image{min-height:0;aspect-ratio:1.3}
+ .profile{padding:60px 7%}
+ .profile-photo-wrap{width:75%}
+ .profile-facts{gap:8px;font-size:8px}
+ #more-projects:not([hidden]){grid-template-columns:1fr;gap:32px}
+ nav{max-height:calc(100svh - 90px);overflow:auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .extra,.perspective-copy,.profile-copy,.profile-photo-wrap{opacity:0;transform:translateY(24px)}
+ :is(.extra,.perspective-copy,.profile-copy,.profile-photo-wrap):is(.visible,:focus){opacity:1;transform:none;transition:opacity .6s,transform .7s}
+}
 </style>
-<header><a class="logo" href="#inicio"><span class="mark">da</span><span class="name">Daniel Abecasis<small>Archviz</small></span></a><button id="menu" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button><nav hidden><a href="#proyectos">Proyectos</a><a href="#archivo">Archivo</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
+<header><a class="logo" href="#inicio"><span class="mark">da</span><span class="name">Daniel Abecasis<small>Archviz</small></span></a><button id="menu" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button><nav hidden><a href="#proyectos">Proyectos</a><a href="#mirada">Mi mirada</a><a href="#trayectoria">Sobre mí</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
 <main><section class="hero" id="inicio"><img id="scene" alt=""><div class="copy"><h1>Arquitectura,</h1><p>antes de existir.</p></div><div class="bottom"><button id="openProject"></button><a class="down" href="#proyectos" aria-label="Bajar a proyectos"><small>Explorar proyectos</small> <i class="arrow downward" aria-hidden="true"></i></a><div class="arrows"><button aria-label="Proyecto anterior" data-move="-1"><i class="arrow left" aria-hidden="true"></i></button><button aria-label="Proyecto siguiente" data-move="1"><i class="arrow right" aria-hidden="true"></i></button></div></div></section>
-<section id="proyectos"><div class="intro"><h2>Proyectos<br><em>seleccionados</em></h2><p>Visualización arquitectónica de interiores, edificios residenciales y espacios comerciales.</p></div><div id="grid"></div></section>
-<details id="archivo"><summary>Archivo de proyectos</summary><div id="list"></div></details><section id="servicios"><img id="detail" alt="Interior de Casa Marbella"><div><h2>Servicios</h2><p>Renders de exteriores</p><p>Visualización de interiores</p><p>Plantas ilustradas</p><p>Recorridos virtuales 360°</p></div></section></main>
+<section id="proyectos"><div class="intro"><h2>Proyectos<br><em>seleccionados</em></h2><p>Visualización arquitectónica de interiores, edificios residenciales y espacios comerciales.</p></div><div id="grid"></div><div id="more-projects" hidden></div><div class="more-wrap"><button id="more" aria-expanded="false" aria-controls="more-projects">Ver más</button></div></section>
+<section class="perspective" id="mirada" aria-labelledby="perspective-title">
+    <div class="perspective-image"><img src="assets/departamento-maitencillo-01.jpg" alt="Interior de Departamento Maitencillo, visualización de Daniel Abecasis" loading="lazy" width="640" height="360"><span>DEPARTAMENTO MAITENCILLO / 2025</span></div>
+    <div class="perspective-copy"><p class="eyebrow">02 / MI MIRADA</p><h2 id="perspective-title">Más que un espacio.<br><em>Una atmósfera.</em></h2><p>La arquitectura también se cuenta con imágenes. Una luz que entra, la textura de un material, la relación entre el interior y su entorno.</p><p>Mi trabajo en visualización arquitectónica busca dar forma a esa experiencia: acercar un proyecto a la manera en que podría sentirse habitarlo.</p><div class="disciplines"><span>EXTERIORES</span><span>INTERIORES</span><span>ESPACIOS COMERCIALES</span></div></div>
+  </section>
+  <section class="profile section-space" id="trayectoria" aria-labelledby="profile-title">
+    <div class="profile-photo-wrap">
+      <div class="profile-photo" role="img" aria-label="Retrato de Daniel Abecasis Fritis"></div>
+      <span>DANIEL ABECASIS / SANTIAGO, CHILE</span>
+    </div>
+    <div class="profile-copy">
+      <p class="eyebrow">03 / SOBRE MÍ</p>
+      <h2 id="profile-title">Daniel Abecasis<br><em>Fritis.</em></h2>
+      <p class="profile-lead">Renderista 3D especializado en visualización arquitectónica, con más de ocho años de experiencia creando imágenes para proyectos de arquitectura, interiorismo, desarrollos inmobiliarios y espacios comerciales.</p>
+      <p>Trabajo con estudios de arquitectura, diseñadores e inmobiliarias para transformar planos, conceptos y proyectos aún no construidos en imágenes claras, realistas y expresivas. Mi objetivo es comunicar el valor, la atmósfera y la intención de cada diseño.</p>
+      <p>Actualmente trabajo como renderista en Tierra Urbana, soy socio fundador de a3dstudio y colaboro de manera independiente en proyectos de visualización arquitectónica.</p>
+      <div class="profile-facts" aria-label="Datos profesionales">
+        <div><strong>+8</strong><span>AÑOS DE EXPERIENCIA</span></div>
+        <div><strong>3D</strong><span>MODELADO Y VISUALIZACIÓN</span></div>
+        <div><strong>CL</strong><span>SANTIAGO, CHILE</span></div>
+      </div>
+      <p class="profile-tools">3DS MAX · CORONA RENDER · PHOTOSHOP</p>
+    </div>
+  </section><section id="servicios"><img id="detail" alt="Interior de Casa Marbella"><div><h2>Servicios</h2><p>Renders de exteriores</p><p>Visualización de interiores</p><p>Plantas ilustradas</p><p>Recorridos virtuales 360°</p></div></section></main>
 <footer id="contacto"><h2>Hablemos de<br><em>tu próximo proyecto.</em></h2><a href="https://danielabecasis.myportfolio.com/contact" target="_blank" rel="noopener">Contacto <i class="arrow ne" aria-hidden="true"></i></a><a href="https://www.instagram.com/a3dstudio_/" target="_blank" rel="noopener">Instagram <i class="arrow ne" aria-hidden="true"></i></a><a href="#inicio">Volver arriba <i class="arrow up" aria-hidden="true"></i></a></footer>
 <dialog aria-labelledby="heading">
 <div class="toolbar"><h2 id="heading" tabindex="-1" autofocus></h2><button class="close" aria-label="Cerrar proyecto">×</button></div>
@@ -207,7 +279,7 @@ function setMenu(open){
 }
 get('#menu').onclick=()=>setMenu(nav.hidden);
 nav.onclick=event=>{
-  if(event.target.hash==='#archivo')get('#archivo').open=true;
+
   setMenu(false);
 };
 const coverCopy={
@@ -330,21 +402,50 @@ function openGallery(index){
   get('#heading').focus({preventScroll:true});
   document.body.style.overflow='hidden';
 }
-projects.forEach((project,index)=>{
-  if(project.featured)return;
-  const button=document.createElement('button');
-  button.textContent=project.title;
-  button.append(makeArrow());
-  button.onclick=()=>openGallery(index);
-  get('#list').append(button);
-});
+
 
 const observer=new IntersectionObserver(entries=>{
   for(const entry of entries){
     entry.target.classList.toggle('visible',entry.isIntersecting);
   }
 },{threshold:0});
-featured.forEach((project,index)=>{
+
+const more=get('#more');
+const remaining=get('#more-projects');
+projects.slice(5).forEach((project,offset)=>{
+  const button=document.createElement('button');
+  button.className='extra';
+  if(project.gallery.length){
+    const image=new Image();
+    image.loading='lazy';
+    image.alt='';
+    image.src=project.image;
+    button.append(image);
+  }else{
+    button.classList.add('video');
+    const type=document.createElement('small');
+    type.textContent='VIDEO DEL PROYECTO';
+    button.append(type);
+  }
+  const label=document.createElement('span');
+  label.textContent=project.title;
+  label.append(makeArrow());
+  button.append(label);
+  button.onclick=()=>openGallery(offset+5);
+  remaining.append(button);
+});
+document.querySelectorAll('.extra,.perspective-copy,.profile-copy,.profile-photo-wrap').forEach(el=>observer.observe(el));
+more.onclick=()=>{
+  const expand=remaining.hidden;
+  remaining.hidden=!expand;
+  more.setAttribute('aria-expanded',String(expand));
+  more.textContent=expand?'Ver menos':'Ver más';
+  const target=expand?remaining.firstElementChild:more;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:expand?'start':'center'});
+};
+
+featured.slice(0,5).forEach((project,index)=>{
   const story=document.createElement('article');
   story.className='story';
   story.innerHTML='<img loading="lazy" alt=""><div class="caption"><div><p class="tiny"></p><h2></h2></div><button>Ver proyecto <span aria-hidden="true"><i class="arrow ne" aria-hidden="true"></i></span></button></div>';
