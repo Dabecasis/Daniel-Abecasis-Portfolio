@@ -313,9 +313,27 @@ header.paper{background:var(--paper);color:var(--olive)}
   .hero .copy p{font-size:16px}
 }
 @media(max-height:520px){.hero #openProject{font-size:12px}.hero .arrows{gap:5px}}
+
+#framing{display:none}
+@media(max-width:720px) and (orientation:portrait){
+  header:not(.sage):not(.paper){background:linear-gradient(#09120780,transparent)}
+  .hero{width:100%;height:100vh;height:100svh;margin:0;box-shadow:none;clip-path:none}
+  #scene{width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% center}
+  .hero:after{background:linear-gradient(#0b130c55,transparent 24%,transparent 52%,#071009cc)}
+  .hero .bottom{bottom:max(24px,env(safe-area-inset-bottom))}
+  .hero .copy{bottom:calc(72px + max(24px,env(safe-area-inset-bottom)))}
+  .hero h1{font-size:clamp(29px,8vw,44px)}
+  .hero .copy p{font-size:clamp(18px,4.7vw,25px)}
+  .hero .arrows button{width:44px;height:44px}
+  #framing{display:grid;position:absolute;z-index:2;right:5%;top:80px;border-radius:50%;width:44px;height:44px;place-items:center;background:#111c1666;color:white}
+  .hero.full-frame #scene{object-fit:contain}
+  .hero.full-frame:after{background:none}
+  .hero.full-frame #framing svg{transform:rotate(180deg)}
+  .hero.full-frame #framing path{d:path("M9 3V9H3 M15 3V9H21 M9 21V15H3 M15 21V15H21")}
+}
 </style>
 <header><a class="logo" href="#inicio"><span class="mark">da</span><span class="name">Daniel Abecasis<small>Archviz</small></span></a><button id="menu" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button><nav hidden><a href="#proyectos">Proyectos</a><a href="#mirada">Mi mirada</a><a href="#trayectoria">Sobre mí</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
-<main><section class="hero" id="inicio"><img id="scene" alt=""><div class="copy"><h1>Arquitectura,</h1><p>antes de existir.</p></div><div class="bottom"><button id="openProject"></button><a class="down" href="#proyectos" aria-label="Bajar a proyectos"><small>Explorar proyectos</small> <i class="arrow downward" aria-hidden="true"></i></a><div class="arrows"><button aria-label="Proyecto anterior" data-move="-1"><i class="arrow left" aria-hidden="true"></i></button><button aria-label="Proyecto siguiente" data-move="1"><i class="arrow right" aria-hidden="true"></i></button></div></div></section>
+<main><section class="hero" id="inicio"><img id="scene" alt="" fetchpriority="high"><button id="framing" aria-label="Ver imagen completa" title="Ver imagen completa"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3H9 M21 9V3H15 M3 15V21H9 M21 15V21H15"/></svg></button><div class="copy"><h1>Arquitectura,</h1><p>antes de existir.</p></div><div class="bottom"><button id="openProject"></button><a class="down" href="#proyectos" aria-label="Bajar a proyectos"><small>Explorar proyectos</small> <i class="arrow downward" aria-hidden="true"></i></a><div class="arrows"><button aria-label="Proyecto anterior" data-move="-1"><i class="arrow left" aria-hidden="true"></i></button><button aria-label="Proyecto siguiente" data-move="1"><i class="arrow right" aria-hidden="true"></i></button></div></div></section>
 <section id="presentacion" aria-labelledby="presentacion-titulo">
   <h2 class="reveal-text" id="presentacion-titulo">¿Cómo se siente un espacio que todavía está en planos?</h2>
   <p class="reveal-text">Con renders y recorridos 360° te muestro cómo entra la luz, cómo se ven los materiales y qué se descubre al caminar por el proyecto.</p>
@@ -429,6 +447,12 @@ document.onkeydown=event=>{
   if(event.key==='ArrowLeft')move(-1);
 };
 get('#openProject').onclick=()=>openGallery(slide);
+get('#framing').onclick=event=>{
+  const full=get('.hero').classList.toggle('full-frame');
+  const button=event.currentTarget;
+  button.title=full?'Llenar pantalla':'Ver imagen completa';
+  button.setAttribute('aria-label',button.title);
+};
 get('.hero').onclick=event=>{
   if(!event.target.closest('button,a'))openGallery(slide);
 };
