@@ -278,6 +278,9 @@ header.paper{background:var(--paper);color:var(--olive)}
   .interior-lead button.visible,.interior-lead button:focus-visible{clip-path:inset(0);transition:clip-path 1s cubic-bezier(.22,.7,.24,1)}
 }
 
+.hero{width:fit-content;max-width:100%;margin-inline:auto;background:var(--olive);box-shadow:0 0 0 100vmax var(--olive);clip-path:inset(0 -100vmax)}
+#scene{width:auto;max-width:100%;display:block}
+#inicio{grid-template-columns:minmax(0,1fr)}
 .hero .copy{
   text-align:left;
   inset:auto 7% calc(5.5vh + 64px);
@@ -286,16 +289,30 @@ header.paper{background:var(--paper);color:var(--olive)}
 }
 .hero h1{font-size:clamp(34px,min(4.5vw,7svh),86px);letter-spacing:-.045em}
 .hero .copy p{font-size:clamp(19px,min(2.1vw,3.5svh),40px);letter-spacing:-.025em}
-@media(max-aspect-ratio:1/1),(max-width:720px){
-  .hero{grid-template-rows:auto auto auto;background:var(--olive)}
-  .hero .copy{grid-area:2/1;inset:auto;justify-self:stretch;padding:24px 6% 0;text-shadow:none}
-  .hero .bottom{grid-area:3/1;padding:12px 6% 22px}
-  .hero:after{background:linear-gradient(#111a1355,transparent 25%)}
-  .hero h1{font-size:clamp(32px,6vw,56px)}
-  .hero .copy p{font-size:clamp(19px,3vw,28px)}
+@media(max-aspect-ratio:1/1),(max-width:720px),(max-height:520px){
+  .hero{display:block;background:var(--olive)}
+  #scene{display:block;max-height:100svh;object-fit:contain}
+  .hero .copy{position:absolute;inset:auto 6% calc(60px + 2vw);padding:0}
+  .hero .bottom{position:absolute;inset:auto 6% 2vw;width:auto;padding:0;background:transparent}
+  .hero:after{background:linear-gradient(180deg,#111a1340,transparent 24%,transparent 42%,#080e08bf)}
+  .hero h1{font-size:clamp(23px,5.9vw,48px)}
+  .hero .copy p{font-size:clamp(15px,3.2vw,25px);margin-top:3px}
   .hero #openProject{text-align:left}
+  .hero .down{display:none}
 }
-@media(max-width:720px){.hero:after{background:none}}
+@media(max-width:720px),(max-height:520px){
+  #scene{max-height:calc(100svh - 68px)}
+  .hero .copy{bottom:calc(48px + 2vw)}
+  .hero .arrows button{height:38px;width:38px}
+  .hero:after{background:linear-gradient(transparent 30%,#080e08cf)}
+}
+@media(max-height:520px) and (min-width:721px){
+  header{height:68px;background:var(--olive)}
+  .hero{margin-top:68px}
+  .hero h1{font-size:24px}
+  .hero .copy p{font-size:16px}
+}
+@media(max-height:520px){.hero #openProject{font-size:12px}.hero .arrows{gap:5px}}
 </style>
 <header><a class="logo" href="#inicio"><span class="mark">da</span><span class="name">Daniel Abecasis<small>Archviz</small></span></a><button id="menu" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button><nav hidden><a href="#proyectos">Proyectos</a><a href="#mirada">Mi mirada</a><a href="#trayectoria">Sobre mí</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
 <main><section class="hero" id="inicio"><img id="scene" alt=""><div class="copy"><h1>Arquitectura,</h1><p>antes de existir.</p></div><div class="bottom"><button id="openProject"></button><a class="down" href="#proyectos" aria-label="Bajar a proyectos"><small>Explorar proyectos</small> <i class="arrow downward" aria-hidden="true"></i></a><div class="arrows"><button aria-label="Proyecto anterior" data-move="-1"><i class="arrow left" aria-hidden="true"></i></button><button aria-label="Proyecto siguiente" data-move="1"><i class="arrow right" aria-hidden="true"></i></button></div></div></section>
