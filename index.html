@@ -13,10 +13,10 @@ header{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;ju
 .down{position:absolute;left:50%;transform:translateX(-50%);font-size:26px}.tiny{font-size:11px;text-transform:uppercase;letter-spacing:.16em}
 #proyectos{padding:8vw 7%}.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:4vw}h2{font-size:clamp(40px,5.6vw,110px);line-height:1;letter-spacing:-.064em}em{font-style:normal;color:var(--olive)}.intro p{max-width:360px;line-height:1.45;font-size:18px}
 #grid{display:grid;grid-template-columns:1fr 1fr;gap:4vw 2vw}.card{text-align:left}.card div{overflow:hidden}.card img{aspect-ratio:1.55;object-fit:cover;transition:transform .7s}.card:hover img{transform:scale(1.04)}.card span{display:flex;justify-content:space-between;font-size:clamp(20px,2vw,38px);letter-spacing:-.04em;margin:16px 0 7px}.card small{color:var(--olive)}
-#servicios{background:var(--olive);color:var(--paper);padding:8vw 7%;display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}#servicios img{height:100%;object-fit:cover}#servicios p{font-size:clamp(20px,2vw,38px);padding:22px 0;border-bottom:1px solid #ffffff42;letter-spacing:-.035em}#servicios h2{margin-bottom:38px}
+
 footer{padding:9vw 7%}footer a{display:inline-block;margin-top:36px;margin-right:28px;border-bottom:1px solid;padding-bottom:8px}
 dialog{background:#171c16;color:white;border:0;padding:0;width:100%;max-width:none;height:100%;max-height:none}dialog[open]{display:flex;flex-direction:column;justify-content:center;align-items:center}dialog img{height:78svh;object-fit:contain}dialog .bottom{position:static;width:90%;margin-top:15px}.close{position:absolute;right:3%;top:2%;background:var(--olive)}
-@media(max-width:720px){.name{font-size:11px}.mark{font-size:42px}#menu{width:44px;height:44px}.down{display:none}.bottom button{font-size:13px}.arrows button{width:38px;height:38px;font-size:20px}.intro{display:block;margin-bottom:30px}.intro p{margin-top:20px;font-size:16px}#grid,#servicios{grid-template-columns:1fr;gap:34px}#proyectos,#servicios,footer{padding:64px 6%}#servicios img{height:260px}dialog img{height:65svh}#label{max-width:55%}h1{font-size:13.5vw}.copy p{font-size:7vw}.bottom{left:5%;right:5%}}
+@media(max-width:720px){.name{font-size:11px}.mark{font-size:42px}#menu{width:44px;height:44px}.down{display:none}.bottom button{font-size:13px}.arrows button{width:38px;height:38px;font-size:20px}.intro{display:block;margin-bottom:30px}.intro p{margin-top:20px;font-size:16px}#grid{grid-template-columns:1fr;gap:34px}#proyectos,footer{padding:64px 6%}dialog img{height:65svh}#label{max-width:55%}h1{font-size:13.5vw}.copy p{font-size:7vw}.bottom{left:5%;right:5%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card img{transition:none}}
 
 header{z-index:5}
@@ -198,19 +198,14 @@ dialog[open] #pictures{
 .extra span{display:flex;justify-content:space-between;align-items:center;color:#526747;font-size:clamp(20px,2vw,34px);letter-spacing:-.04em;margin-top:14px}
 .extra .arrow{font-size:20px}
 #mirada,#trayectoria{scroll-margin-top:82px}
-.perspective,.profile{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);color:#222823}
-.perspective{background:var(--olive);color:var(--paper);margin:0 2%}
-.perspective-image{position:relative;min-height:460px}
-.perspective-image img{position:absolute;inset:0;height:100%;object-fit:cover}
-.perspective-image span{position:absolute;left:6%;bottom:5%;background:#151a17a8;padding:10px;color:white;font-size:9px;letter-spacing:.09em}
-.perspective-copy{padding:clamp(45px,7vw,130px) 6vw}
-.perspective h2,.profile h2{font:normal clamp(34px,4.1vw,80px)/1.07 Georgia,serif;letter-spacing:-.055em;margin:34px 0}
-.perspective em,.profile em{font-style:italic;color:var(--paper)}
+.profile{display:grid;background:var(--paper);color:#222823}
+.profile h2{font:normal clamp(34px,4.1vw,80px)/1.07 Georgia,serif;letter-spacing:-.055em;margin:34px 0}
+.profile em{font-style:italic;color:var(--paper)}
 .profile em{color:var(--olive)}
-.perspective p,.profile p{font-size:clamp(14px,1.06vw,18px);line-height:1.85;margin-bottom:18px}
-.perspective .eyebrow,.profile .eyebrow{font-size:11px;letter-spacing:.17em;margin:0}
-.perspective .eyebrow{color:var(--paper)}
-.disciplines,.profile-facts{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #ffffff40;padding-top:25px;margin-top:44px;font-size:9px;letter-spacing:.1em}
+.profile p{font-size:clamp(14px,1.06vw,18px);line-height:1.85;margin-bottom:18px}
+.profile .eyebrow{font-size:11px;letter-spacing:.17em;margin:0}
+
+.profile-facts{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #ffffff40;padding-top:25px;margin-top:44px;font-size:9px;letter-spacing:.1em}
 .profile{grid-template-columns: .9fr 1.1fr;gap:6vw;align-items:center;padding:9vw 7%}
 .profile-photo{aspect-ratio:4/5;background:url('assets/daniel-retrato-cubo.png') center bottom/158% auto no-repeat}
 @media(min-width:761px){
@@ -224,8 +219,8 @@ dialog[open] #pictures{
 .profile-facts div{flex:1}
 .profile-facts strong{display:block;font:normal 34px Georgia,serif;margin-bottom:7px}
 @media(max-width:760px){
- .profile,.perspective{grid-template-columns:1fr}
- .perspective-image{min-height:0;aspect-ratio:1.3}
+ .profile{grid-template-columns:1fr}
+ 
  .profile{padding:60px 7%}
  .profile-photo-wrap{width:100%;max-width:460px;margin-inline:auto}
  .profile-facts{gap:8px;font-size:8px}
@@ -340,6 +335,38 @@ header.paper{background:var(--paper);color:var(--olive)}
   .hero.full-frame #framing svg{transform:rotate(180deg)}
   .hero.full-frame #framing path{d:path("M9 3V9H3 M15 3V9H21 M9 21V15H3 M15 21V15H21")}
 }
+
+#mirada{margin-top:4vw;color:var(--olive)}
+.perspective-copy{margin:0 6%;border-top:1px solid #25322540;padding:5vw 0 4vw;display:grid;grid-template-columns:1.6fr 1fr;gap:2vw 6vw;align-items:end}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.17em;text-transform:uppercase}
+.perspective-copy .kicker{grid-column:1/-1}
+#perspective-title,#services-title{font:400 clamp(38px,5.5vw,108px)/1 Georgia,serif;letter-spacing:-.055em}
+#perspective-title em{font-style:italic}
+.perspective-copy p,.service-note{font-size:clamp(15px,1.3vw,22px);line-height:1.6;text-wrap:pretty}
+.perspective-image{display:block;width:100%;position:relative;overflow:hidden}
+.perspective-image img{height:clamp(360px,48vw,85svh);object-fit:cover;transition:transform 1.2s}
+.perspective-image span{position:absolute;inset:auto 0 0;text-align:left;color:white;padding:8% 6% 3%;background:linear-gradient(transparent,#10151099);font-size:15px}
+.perspective-image i{margin-left:10px}
+@media(hover:hover){.perspective-image:hover img{transform:scale(1.025)}}
+#servicios{background:var(--olive);color:white;padding:6vw;display:grid;grid-template-columns:1fr 1.1fr;gap:6vw;align-items:center}
+#services-title{margin:1.8vw 0 3.5vw}
+.service{border-top:1px solid #fff5}
+.service:last-child{border-bottom:1px solid #fff5}
+.service button{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:14px;padding:clamp(18px,1.7vw,32px) 0;font-size:clamp(20px,2.15vw,44px);letter-spacing:-.04em}
+.service button:after{content:'';width:.44em;height:.44em;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg);transition:transform .35s;flex:none}
+.service button[aria-expanded=true]:after{transform:rotate(225deg)}
+.service-note{color:#e0e7de;padding:0 6% 1.6em 0;font-size:clamp(14px,1.08vw,20px)}
+.service-view{margin:0;position:relative}
+#detail{height:clamp(450px,47vw,920px);object-fit:cover}
+#detail.plan{object-fit:contain;background:white}
+.service-view figcaption{margin-top:14px;letter-spacing:.08em;font-size:11px;text-transform:uppercase}
+@media(max-width:760px){
+ .perspective-copy,#servicios{grid-template-columns:1fr;gap:24px;padding-block:48px}
+ .perspective-image img{height:75vw}
+ .perspective-image span{padding-bottom:6%;font-size:13px}
+ #services-title{margin:16px 0 28px}
+ #detail{height:68vw}
+}
 </style>
 <header><a class="logo" href="#inicio"><span class="mark">da</span><span class="name">Daniel Abecasis<small>Archviz</small></span></a><button id="menu" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button><nav hidden><a href="#proyectos">Proyectos</a><a href="#mirada">Mi mirada</a><a href="#trayectoria">Sobre mí</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
 <main><section class="hero" id="inicio"><img id="scene" alt="" fetchpriority="high"><button id="framing" aria-label="Ver imagen completa" title="Ver imagen completa"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3H9 M21 9V3H15 M3 15V21H9 M21 15V21H15"/></svg></button><div class="copy"><h1>Arquitectura,</h1><p>antes de existir.</p></div><div class="bottom"><button id="openProject"></button><a class="down" href="#proyectos" aria-label="Bajar a proyectos"><small>Explorar proyectos</small> <i class="arrow downward" aria-hidden="true"></i></a><div class="arrows"><button aria-label="Proyecto anterior" data-move="-1"><i class="arrow left" aria-hidden="true"></i></button><button aria-label="Proyecto siguiente" data-move="1"><i class="arrow right" aria-hidden="true"></i></button></div></div></section>
@@ -358,10 +385,17 @@ header.paper{background:var(--paper);color:var(--olive)}
 </section>
 <section id="proyectos" aria-label="Proyectos seleccionados"><div id="grid"></div><div class="more-wrap"><button id="more" aria-controls="grid">Ver más</button></div></section>
 <section class="perspective" id="mirada" aria-labelledby="perspective-title">
-    <div class="perspective-image"><img src="assets/departamento-maitencillo-01.jpg" alt="Interior de Departamento Maitencillo, visualización de Daniel Abecasis" loading="lazy" width="640" height="360"><span>DEPARTAMENTO MAITENCILLO / 2025</span></div>
-    <div class="perspective-copy"><p class="eyebrow">02 / MI MIRADA</p><h2 id="perspective-title">Más que un espacio.<br><em>Una atmósfera.</em></h2><p>La arquitectura también se cuenta con imágenes. Una luz que entra, la textura de un material, la relación entre el interior y su entorno.</p><p>Mi trabajo en visualización arquitectónica busca dar forma a esa experiencia: acercar un proyecto a la manera en que podría sentirse habitarlo.</p><div class="disciplines"><span>EXTERIORES</span><span>INTERIORES</span><span>ESPACIOS COMERCIALES</span></div></div>
-  </section>
-  <section class="profile section-space" id="trayectoria" aria-labelledby="profile-title">
+  <div class="perspective-copy">
+    <span class="kicker">02 / Mi mirada</span>
+    <h2 id="perspective-title">Más que un espacio.<br><em>Una atmósfera.</em></h2>
+    <p>En Maitencillo, la luz de la terraza atraviesa las cortinas y llega hasta la mesa. Busco esos detalles en cada proyecto para mostrar cómo se sentiría vivir ahí.</p>
+  </div>
+  <button class="perspective-image" aria-label="Ver proyecto Departamento Maitencillo">
+    <img src="assets/departamento-maitencillo-01.jpg" alt="Estar y comedor de Maitencillo" loading="lazy">
+    <span>Departamento Maitencillo · 2025 <i class="arrow ne" aria-hidden="true"></i></span>
+  </button>
+</section>
+<section class="profile section-space" id="trayectoria" aria-labelledby="profile-title">
     <div class="profile-photo-wrap">
       <div class="profile-photo" role="img" aria-label="Retrato de Daniel Abecasis Fritis"></div>
       <span>DANIEL ABECASIS / SANTIAGO, CHILE</span>
@@ -379,7 +413,15 @@ header.paper{background:var(--paper);color:var(--olive)}
       </div>
       <p class="profile-tools">3DS MAX · CORONA RENDER · PHOTOSHOP</p>
     </div>
-  </section><section id="servicios"><img id="detail" alt="Interior de Casa Marbella"><div><h2>Servicios</h2><p>Renders de exteriores</p><p>Visualización de interiores</p><p>Plantas ilustradas</p><p>Recorridos virtuales 360°</p></div></section></main>
+  </section><section id="servicios" aria-labelledby="services-title">
+ <div><span class="kicker">04 / Visualización arquitectónica</span><h2 id="services-title">Servicios</h2>
+ <div class="service"><button aria-expanded="true" aria-controls="note-0" data-src="assets/edificio-camoens-vitacura-d3d164bbd428.jpg" data-caption="Edificio Camoens (Vitacura)" data-alt="Fachada de Camoens en Vitacura">Exteriores</button><p class="service-note" id="note-0" >Muestro cómo se relaciona el edificio con la calle, la vegetación y la escala de las personas.</p></div>
+<div class="service"><button aria-expanded="false" aria-controls="note-1" data-src="assets/casa-marbella-1-02.webp" data-caption="Casa Marbella" data-alt="Interior de Casa Marbella">Interiores</button><p class="service-note" id="note-1" hidden>Trabajo la luz, las texturas y el mobiliario para mostrar cómo se habita cada ambiente.</p></div>
+<div class="service"><button aria-expanded="false" aria-controls="note-2" data-src="assets/plantas-ilustradas-1-01.png" data-caption="Huasco" data-alt="Planta ilustrada de Huasco">Plantas ilustradas</button><p class="service-note" id="note-2" hidden>Con mobiliario, materiales y sombras, hago más fácil leer las dimensiones y la conexión entre ambientes.</p></div>
+<div class="service"><button aria-expanded="false" aria-controls="note-3" data-src="assets/huasco-01.jpg" data-caption="Huasco" data-alt="Exterior de Huasco">Recorridos 360°</button><p class="service-note" id="note-3" hidden>Explora los espacios a tu ritmo y elige hacia dónde mirar. El recorrido virtual de Huasco estará disponible próximamente.</p></div>
+ </div>
+ <figure class="service-view"><img id="detail" loading="lazy" alt=""><figcaption></figcaption></figure>
+</section></main>
 <footer id="contacto"><h2>Hablemos de<br><em>tu próximo proyecto.</em></h2><a href="https://danielabecasis.myportfolio.com/contact" target="_blank" rel="noopener">Contacto <i class="arrow ne" aria-hidden="true"></i></a><a href="https://www.instagram.com/a3dstudio_/" target="_blank" rel="noopener">Instagram <i class="arrow ne" aria-hidden="true"></i></a><a href="#inicio">Volver arriba <i class="arrow up" aria-hidden="true"></i></a></footer>
 <dialog aria-labelledby="heading">
 <div class="toolbar"><h2 id="heading" tabindex="-1" autofocus></h2><button class="close" aria-label="Cerrar proyecto">×</button></div>
@@ -587,7 +629,24 @@ more.onclick=()=>{
   more.scrollIntoView({block:'center'});
 };
 showBatch();
-get('#detail').src=projects.find(p=>p.slug==='casa-marbella-1').gallery[1];
+get('.perspective-image').onclick=()=>openGallery(featured.findIndex(p=>p.slug==='departamento-maitencillo'));
+const choices=[...document.querySelectorAll('.service button')];
+function selectService(active){
+  for(const button of choices){
+    button.setAttribute('aria-expanded',button===active);
+    button.setAttribute('aria-disabled',button===active);
+    button.nextElementSibling.hidden=button!==active;
+  }
+  const image=get('#detail');
+  image.src=active.dataset.src;
+  image.alt=active.dataset.alt;
+  image.classList.toggle('plan',active===choices[2]);
+  get('.service-view figcaption').textContent=active.dataset.caption;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    image.animate([{opacity:.25},{opacity:1}],{duration:420});
+}
+choices.forEach(button=>button.onclick=()=>{if(button.getAttribute('aria-expanded')==='false')selectService(button)});
+selectService(choices[0]);
 hero();
 
 </script></html>
