@@ -230,10 +230,55 @@ dialog[open] #pictures{
  .perspective-copy,.profile-copy,.profile-photo-wrap{opacity:0;transform:translateY(24px)}
  :is(.perspective-copy,.profile-copy,.profile-photo-wrap):is(.visible,:focus){opacity:1;transform:none;transition:opacity .6s,transform .7s}
 }
+
+:root{--sage:#7fa07c}
+#presentacion{
+  background:var(--sage);
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:min(100svh,86vw);
+  gap:clamp(64px,12svh,160px);
+  padding:clamp(116px,15svh,190px) 7% clamp(58px,9svh,125px);
+}
+#presentacion h2{
+  max-width:21ch;
+  font-size:clamp(44px,5.8vw,116px);
+  line-height:1.08;
+  letter-spacing:-.042em;
+  text-wrap:balance;
+}
+#presentacion p{
+  align-self:flex-end;
+  max-width:29ch;
+  text-align:right;
+  font-size:clamp(30px,3.35vw,70px);
+  line-height:1.16;
+  letter-spacing:-.03em;
+  text-wrap:balance;
+}
+header.sage{background:var(--sage);color:white}
+#proyectos .intro{margin:0;padding:7vw 5% 0;background:#faf9f5}
+@media(max-width:720px){
+  #presentacion{padding:102px 6% 60px;min-height:68svh}
+  #presentacion h2{font-size:clamp(34px,9vw,55px)}
+  #presentacion p{font-size:clamp(24px,6.2vw,36px);max-width:93%}
+  #proyectos .intro{padding:54px 6% 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  #presentacion>*{opacity:0;transform:translateY(32px)}
+  #presentacion>.visible{opacity:1;transform:none;transition:opacity .85s,transform 1s cubic-bezier(.2,.7,.25,1)}
+  #presentacion p.visible{transition-delay:.16s}
+}
 </style>
 <header><a class="logo" href="#inicio"><span class="mark">da</span><span class="name">Daniel Abecasis<small>Archviz</small></span></a><button id="menu" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button><nav hidden><a href="#proyectos">Proyectos</a><a href="#mirada">Mi mirada</a><a href="#trayectoria">Sobre mí</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
 <main><section class="hero" id="inicio"><img id="scene" alt=""><div class="copy"><h1>Arquitectura,</h1><p>antes de existir.</p></div><div class="bottom"><button id="openProject"></button><a class="down" href="#proyectos" aria-label="Bajar a proyectos"><small>Explorar proyectos</small> <i class="arrow downward" aria-hidden="true"></i></a><div class="arrows"><button aria-label="Proyecto anterior" data-move="-1"><i class="arrow left" aria-hidden="true"></i></button><button aria-label="Proyecto siguiente" data-move="1"><i class="arrow right" aria-hidden="true"></i></button></div></div></section>
-<section id="proyectos"><div class="intro"><h2>Proyectos<br><em>seleccionados</em></h2><p>Visualización arquitectónica de interiores, edificios residenciales y espacios comerciales.</p></div><div id="grid"></div><div class="more-wrap"><button id="more" aria-controls="grid">Ver más</button></div></section>
+<section id="presentacion" aria-labelledby="presentacion-titulo">
+  <h2 id="presentacion-titulo">¿Cómo se siente un espacio que todavía está en planos?</h2>
+  <p>Con renders y recorridos 360° te muestro cómo entra la luz, cómo se ven los materiales y qué se descubre al caminar por el proyecto.</p>
+</section>
+<section id="proyectos"><div class="intro"><h2>Proyectos<br><em>seleccionados</em></h2></div><div id="grid"></div><div class="more-wrap"><button id="more" aria-controls="grid">Ver más</button></div></section>
 <section class="perspective" id="mirada" aria-labelledby="perspective-title">
     <div class="perspective-image"><img src="assets/departamento-maitencillo-01.jpg" alt="Interior de Departamento Maitencillo, visualización de Daniel Abecasis" loading="lazy" width="640" height="360"><span>DEPARTAMENTO MAITENCILLO / 2025</span></div>
     <div class="perspective-copy"><p class="eyebrow">02 / MI MIRADA</p><h2 id="perspective-title">Más que un espacio.<br><em>Una atmósfera.</em></h2><p>La arquitectura también se cuenta con imágenes. Una luz que entra, la textura de un material, la relación entre el interior y su entorno.</p><p>Mi trabajo en visualización arquitectónica busca dar forma a esa experiencia: acercar un proyecto a la manera en que podría sentirse habitarlo.</p><div class="disciplines"><span>EXTERIORES</span><span>INTERIORES</span><span>ESPACIOS COMERCIALES</span></div></div>
@@ -341,7 +386,10 @@ modal.onclose=()=>document.body.style.overflow='';
 
 const header=get('header');
 function updateLogo(){
-  header.classList.toggle('paper',get('.hero').getBoundingClientRect().bottom<header.offsetHeight);
+  const panel=get('#presentacion').getBoundingClientRect();
+  const line=header.offsetHeight/2;
+  header.classList.toggle('sage',panel.top<=line && panel.bottom>line);
+  header.classList.toggle('paper',panel.bottom<=line);
 }
 window.addEventListener('scroll',updateLogo,{passive:true});
 window.addEventListener('resize',updateLogo);
@@ -409,7 +457,7 @@ const observer=new IntersectionObserver(entries=>{
 const more=get('#more');
 const grid=get('#grid');
 const batchSize=5;
-document.querySelectorAll('.perspective-copy,.profile-copy,.profile-photo-wrap').forEach(el=>observer.observe(el));
+document.querySelectorAll('#presentacion > *, .perspective-copy,.profile-copy,.profile-photo-wrap').forEach(el=>observer.observe(el));
 
 function appendProject(project,index){
   const story=document.createElement('article');
