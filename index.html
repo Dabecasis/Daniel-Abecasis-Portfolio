@@ -213,6 +213,11 @@ dialog[open] #pictures{
 .disciplines,.profile-facts{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid #ffffff40;padding-top:25px;margin-top:44px;font-size:9px;letter-spacing:.1em}
 .profile{grid-template-columns: .9fr 1.1fr;gap:6vw;align-items:center;padding:9vw 7%}
 .profile-photo{aspect-ratio:4/5;background:url('assets/daniel-retrato-cubo.png') center bottom/158% auto no-repeat}
+@media(min-width:761px){
+  .profile{align-items:start}
+  .profile-photo-wrap{align-self:stretch;display:flex;flex-direction:column;margin-left:-2vw;margin-right:-1vw}
+  .profile-photo{aspect-ratio:auto;height:calc(100% - 190px);min-height:39vw;max-height:68vw;background-size:auto 144%}
+}
 .profile-photo-wrap span,.profile .profile-tools{display:block;margin-top:15px;font-size:9px;letter-spacing:.12em;color:#62675b}
 .profile .profile-lead{font:normal clamp(20px,1.9vw,34px)/1.4 Georgia,serif;letter-spacing:-.02em}
 .profile-facts{border-block:1px solid #26342733;padding-block:24px;flex-wrap:nowrap;color:var(--olive)}
