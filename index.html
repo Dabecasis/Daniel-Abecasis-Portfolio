@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daniel Abecasis Archviz · Recorrido</title>
+<title>DA Studio · Daniel Abecasis | Visualización arquitectónica</title>
+<meta name="theme-color" content="#253225">
+<meta name="description" content="Portafolio de Daniel Abecasis · DA Studio. Visualización arquitectónica, interiores, exteriores, plantas ilustradas y recorridos 360°.">
+<link rel="icon" href="assets/da-symbol.svg" type="image/svg+xml">
 <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:#242d24;font:16px Arial,sans-serif}button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none}button{border:0;background:none;padding:0}button:focus-visible,a:focus-visible{outline:3px solid #b9cb98;outline-offset:5px}img{display:block;width:100%}
 header{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:4.8vh 7%;color:white;z-index:3}
@@ -367,8 +370,27 @@ header.paper{background:var(--paper);color:var(--olive)}
  #services-title{margin:16px 0 28px}
  #detail{height:68vw}
 }
+
+:root{--ivory:#f6f3ed;--sand:#c2b49f;--sage:#939e8b}
+.da-studio{display:block;width:76px;height:auto;color:inherit}
+header:not(.paper) .da-studio{filter:drop-shadow(0 1px 5px #0004)}
+header.paper .logo,.toolbar .logo,.signature{color:#111}
+.toolbar{padding-block:12px}
+footer,#mirada{background:var(--ivory)}
+#mirada{padding-top:1px}
+.service-note{color:var(--ivory)}
+.service-view figcaption,.disciplines{color:#e4dccc}
+.signature{border-top:1px solid var(--sand);margin-top:6vw;padding-top:32px;display:flex;align-items:center;justify-content:space-between;gap:28px}
+.signature span{font-size:13px;line-height:1.65;text-align:right}
+.signature .da-studio{width:clamp(96px,10vw,160px);flex:none}
+.profile-facts{border-color:var(--sage)}
+@media(max-width:720px){
+ .da-studio{width:61px}
+ .signature{margin-top:48px;gap:20px}
+ .signature span{font-size:11px}
+}
 </style>
-<header><a class="logo" href="#inicio"><span class="mark">da</span><span class="name">Daniel Abecasis<small>Archviz</small></span></a><button id="menu" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button><nav hidden><a href="#proyectos">Proyectos</a><a href="#mirada">Mi mirada</a><a href="#trayectoria">Sobre mí</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
+<header><a class="logo" href="#inicio" aria-label="DA Studio · Daniel Abecasis, inicio"><svg class="da-studio" aria-hidden="true" viewBox="0 0 214 160"><path fill="currentColor" fill-rule="evenodd" d="M1 1H58Q94 1 120 30L137 0 211 116H93L103 97H175L137 36 103 97H82L71 116H1ZM20 19V98H58Q70 98 82 94L110 48Q93 19 58 19Z"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 142C11 137 3 139 4 144S16 147 15 153C14 157 7 158 3 154 M46 134V152Q46 158 51 156M42 140H51 M79 140V150C79 159 93 159 93 150V140 M137 132V156 M137 148a8 8 0 1 0 0 .1 M166 140V156 M211 148a8.4 8.4 0 1 0 0 .1"/><circle cx="166" cy="133" r=".6"/></g></svg></a><button id="menu" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button><nav hidden><a href="#proyectos">Proyectos</a><a href="#mirada">Mi mirada</a><a href="#trayectoria">Sobre mí</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
 <main><section class="hero" id="inicio"><img id="scene" alt="" fetchpriority="high"><button id="framing" aria-label="Ver imagen completa" title="Ver imagen completa"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3H9 M21 9V3H15 M3 15V21H9 M21 15V21H15"/></svg></button><div class="copy"><h1>Arquitectura,</h1><p>antes de existir.</p></div><div class="bottom"><button id="openProject"></button><a class="down" href="#proyectos" aria-label="Bajar a proyectos"><small>Explorar proyectos</small> <i class="arrow downward" aria-hidden="true"></i></a><div class="arrows"><button aria-label="Proyecto anterior" data-move="-1"><i class="arrow left" aria-hidden="true"></i></button><button aria-label="Proyecto siguiente" data-move="1"><i class="arrow right" aria-hidden="true"></i></button></div></div></section>
 <section id="presentacion" aria-labelledby="presentacion-titulo">
   <h2 class="reveal-text" id="presentacion-titulo">¿Cómo se siente un espacio que todavía está en planos?</h2>
@@ -422,7 +444,7 @@ header.paper{background:var(--paper);color:var(--olive)}
  </div>
  <figure class="service-view"><img id="detail" loading="lazy" alt=""><figcaption></figcaption></figure>
 </section></main>
-<footer id="contacto"><h2>Hablemos de<br><em>tu próximo proyecto.</em></h2><a href="https://danielabecasis.myportfolio.com/contact" target="_blank" rel="noopener">Contacto <i class="arrow ne" aria-hidden="true"></i></a><a href="https://www.instagram.com/a3dstudio_/" target="_blank" rel="noopener">Instagram <i class="arrow ne" aria-hidden="true"></i></a><a href="#inicio">Volver arriba <i class="arrow up" aria-hidden="true"></i></a></footer>
+<footer id="contacto"><h2>Hablemos de<br><em>tu próximo proyecto.</em></h2><a href="https://danielabecasis.myportfolio.com/contact" target="_blank" rel="noopener">Contacto <i class="arrow ne" aria-hidden="true"></i></a><a href="https://www.instagram.com/a3dstudio_/" target="_blank" rel="noopener">Instagram <i class="arrow ne" aria-hidden="true"></i></a><a href="#inicio">Volver arriba <i class="arrow up" aria-hidden="true"></i></a><div class="signature"><svg class="da-studio" aria-hidden="true" viewBox="0 0 214 160"><path fill="currentColor" fill-rule="evenodd" d="M1 1H58Q94 1 120 30L137 0 211 116H93L103 97H175L137 36 103 97H82L71 116H1ZM20 19V98H58Q70 98 82 94L110 48Q93 19 58 19Z"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 142C11 137 3 139 4 144S16 147 15 153C14 157 7 158 3 154 M46 134V152Q46 158 51 156M42 140H51 M79 140V150C79 159 93 159 93 150V140 M137 132V156 M137 148a8 8 0 1 0 0 .1 M166 140V156 M211 148a8.4 8.4 0 1 0 0 .1"/><circle cx="166" cy="133" r=".6"/></g></svg><span>Daniel Abecasis Fritis<br>Visualización arquitectónica · Santiago, Chile</span></div></footer>
 <dialog aria-labelledby="heading">
 <div class="toolbar"><h2 id="heading" tabindex="-1" autofocus></h2><button class="close" aria-label="Cerrar proyecto">×</button></div>
 <div id="tabs"></div><div id="pictures"></div><div id="tour" hidden>Tour 360° <small>Próximamente</small></div><button id="return">Volver al recorrido <i class="arrow up" aria-hidden="true"></i></button>
