@@ -265,7 +265,7 @@ dialog[open] #pictures{
 #proyectos .more-wrap{background:var(--paper)}
 header.paper{background:var(--paper);color:var(--olive)}
 @media(max-width:720px){
-  #presentacion{padding:104px 6% 58px;min-height:75svh}
+  #presentacion{padding:104px 6% 84px;min-height:75svh}
   #presentacion h2{font-size:clamp(34px,9vw,54px)}
   #presentacion p{font-size:clamp(23px,6vw,35px)}
   .interior-lead h2{padding:84px 6% 32px;font-size:5.6vw}
@@ -394,14 +394,17 @@ footer{background:var(--stone)}
 
 /* Blend the render and its shading into the olive background. */
 .hero:not(.full-frame) #scene,.hero:not(.full-frame)::after{
-  --fade:linear-gradient(to top,transparent 0%,#0002 4%,#0008 10%,#000e 18%,#000 26%);
+  --fade:linear-gradient(to top,transparent 0%,#0002 1.5%,#0008 4.5%,#000e 7.5%,#000 9%);
   -webkit-mask-image:var(--fade);
   mask-image:var(--fade);
 }
+.hero:not(.full-frame) .bottom{bottom:12%}
+.hero:not(.full-frame) .copy{bottom:calc(12% + 64px)}
+@media(max-height:520px){.hero:not(.full-frame) .copy{bottom:calc(12% + 48px)}}
 .interior-lead{position:relative}
 .interior-lead::before{
-  content:"";position:absolute;inset-inline:0;bottom:100%;
-  height:clamp(90px,12svh,160px);transform:translateY(65%);pointer-events:none;
+  content:"";display:block;
+  height:clamp(90px,12svh,160px);pointer-events:none;
   background:linear-gradient(var(--olive),#767c61 18%,#adae99 50%,#e5e3db 82%,var(--paper));
 }
 @media(max-width:720px){.interior-lead::before{height:100px}}
