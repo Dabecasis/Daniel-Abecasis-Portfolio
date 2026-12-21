@@ -391,6 +391,20 @@ footer{background:var(--stone)}
  .signature{margin-top:48px;gap:20px}
  .signature span{font-size:11px}
 }
+
+/* Blend the render and its shading into the olive background. */
+.hero:not(.full-frame) #scene,.hero:not(.full-frame)::after{
+  --fade:linear-gradient(to top,transparent 0%,#0002 4%,#0008 10%,#000e 18%,#000 26%);
+  -webkit-mask-image:var(--fade);
+  mask-image:var(--fade);
+}
+.interior-lead{position:relative}
+.interior-lead::before{
+  content:"";position:absolute;inset-inline:0;bottom:100%;
+  height:clamp(90px,12svh,160px);transform:translateY(65%);pointer-events:none;
+  background:linear-gradient(var(--olive),#767c61 18%,#adae99 50%,#e5e3db 82%,var(--paper));
+}
+@media(max-width:720px){.interior-lead::before{height:100px}}
 </style>
 <header><a class="logo" href="#inicio" aria-label="DA Studio · Daniel Abecasis, inicio"><svg class="da-studio" aria-hidden="true" viewBox="0 0 214 160"><path fill="currentColor" fill-rule="evenodd" d="M1 1H58Q94 1 120 30L137 0 211 116H93L103 97H175L137 36 103 97H82L71 116H1ZM20 19V98H58Q70 98 82 94L110 48Q93 19 58 19Z"/><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 142C11 137 3 139 4 144S16 147 15 153C14 157 7 158 3 154 M46 134V152Q46 158 51 156M42 140H51 M79 140V150C79 159 93 159 93 150V140 M137 132V156 M137 148a8 8 0 1 0 0 .1 M166 140V156 M211 148a8.4 8.4 0 1 0 0 .1"/><circle cx="166" cy="133" r=".6"/></g></svg></a><button id="menu" aria-label="Menú" aria-expanded="false"><i></i><i></i><i></i></button><nav hidden><a href="#proyectos">Proyectos</a><a href="#mirada">Mi mirada</a><a href="#trayectoria">Sobre mí</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a></nav></header>
 <main><section class="hero" id="inicio"><img id="scene" alt="" fetchpriority="high"><button id="framing" aria-label="Ver imagen completa" title="Ver imagen completa"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9V3H9 M21 9V3H15 M3 15V21H9 M21 15V21H15"/></svg></button><div class="copy"><h1>Arquitectura,</h1><p>antes de existir.</p></div><div class="bottom"><button id="openProject"></button><a class="down" href="#proyectos" aria-label="Bajar a proyectos"><small>Explorar proyectos</small> <i class="arrow downward" aria-hidden="true"></i></a><div class="arrows"><button aria-label="Proyecto anterior" data-move="-1"><i class="arrow left" aria-hidden="true"></i></button><button aria-label="Proyecto siguiente" data-move="1"><i class="arrow right" aria-hidden="true"></i></button></div></div></section>
