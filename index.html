@@ -327,6 +327,12 @@ header.paper{background:var(--paper);color:var(--olive)}
   .hero{display:block;width:100%;height:100vh;height:100svh;box-shadow:none;clip-path:none}
   #scene{width:100%;height:100%;max-height:none;object-fit:cover;object-position:center}
 }
+/* Keep the whole render visible on tablets, including with a paired pointer. */
+@media (min-width:721px) and (min-height:521px) and (any-pointer:coarse){
+  .hero{display:block;width:fit-content;height:auto;margin:0 auto;box-shadow:0 0 0 100vmax var(--olive);clip-path:inset(0 -100vmax)}
+  #scene{width:auto;height:auto;max-width:100%;max-height:100svh;object-fit:contain}
+  header:not(.sage):not(.paper){background:linear-gradient(#24252266,transparent)}
+}
 #framing{display:none}
 @media(max-width:720px) and (orientation:portrait){
   header:not(.sage):not(.paper){background:linear-gradient(#24252280,transparent)}
@@ -579,6 +585,8 @@ function updateLogo(){
 }
 window.addEventListener('scroll',updateLogo,{passive:true});
 window.addEventListener('resize',updateLogo);
+// The first layout can run before the cover has its intrinsic height.
+get('#scene').addEventListener('load',updateLogo);
 updateLogo();
 const brand=get('.logo').cloneNode(true);
 brand.onclick=()=>modal.close();
